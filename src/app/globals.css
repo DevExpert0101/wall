@@ -1,0 +1,8106 @@
+@import "tailwindcss";
+@import "./stone-edges.css";
+
+/* Design tokens — keep in sync with src/lib/design/tokens.ts
+   DIGITAL MONUMENT + GLOBAL EVENT + CONTROLLED INTERNET CHAOS */
+
+/* SUNSTONE: ancient materials, friendly manners.
+   Daylight = the wall in the sun: sandstone, umber ink, terracotta for the $1
+   action and 🔥, ochre gold for Victors. Moonlight = the same wall at night:
+   blue-grey stone, silver ink, pale moon gold, 🔥 still warm.
+   The theme follows the device unless a visitor picks one (src/lib/design/theme.ts).
+   Contrast: every text token is >= 4.5:1 on ink/stone/raised (see wiki log). */
+
+:root,
+[data-theme="daylight"] {
+  --void: #eadfcc;
+  --ink: #f5eee2;
+  --stone: #fbf7f0;
+  --raised: #efe5d4;
+  --ash: #69594a;
+  --mist: #4e4134;
+  --paper: #2a2019;
+  --bronze: #7e5518;
+  --ember: #a2441e;
+  --flame: #9f4a22;
+  --blood: #9a3529;
+  --on-ember: #fffaf3;
+  --void-rgb: 234 223 204;
+  --ink-rgb: 245 238 226;
+  --stone-rgb: 251 247 240;
+  --raised-rgb: 239 229 212;
+  --paper-rgb: 42 32 25;
+  --bronze-rgb: 126 85 24;
+  --ember-rgb: 162 68 30;
+  --glow-cool-rgb: 214 170 110;
+  --wash-rgb: 120 92 60;
+  --wash-strength: 0.1;
+  --grain-opacity: 0.035;
+  --scheme: light;
+  --glow-a-x: 50%;
+  --glow-a-y: 0%;
+  --glow-a: 0.16;
+  --glow-b-x: 12%;
+  --glow-b-y: 30%;
+  --glow-b: 0.06;
+  --glow-c-x: 88%;
+  --glow-c-y: 70%;
+  --glow-c: 0.05;
+  --masonry-opacity: 0.14;
+  --mineral-opacity: 0.18;
+  --line: rgb(var(--paper-rgb) / 0.11);
+  --line-strong: rgb(var(--paper-rgb) / 0.22);
+  --shadow-soft: 0 1px 2px rgb(var(--paper-rgb) / 0.06), 0 8px 24px -12px rgb(var(--paper-rgb) / 0.18);
+  --shadow-lift: 0 2px 4px rgb(var(--paper-rgb) / 0.06), 0 18px 40px -18px rgb(var(--paper-rgb) / 0.28);
+  --carve-light: rgb(255 255 255 / 0.7);
+  --carve-dark: rgb(var(--paper-rgb) / 0.22);
+  --wall-image: url("/wall-sun.webp");
+  --wall-joint: #5a4630;
+  --stone-face-image: url("/stone-face-sun.webp");
+  --wall-stone-a: #a48a66;
+  --wall-stone-b: #94795a;
+  --wall-light-color: #fff3df;
+  --wall-crack: rgb(80 56 28 / 0.38);
+  --crack-gap: #b59c78;
+  --crack-core: #5a3f1e;
+  --stone-glow: #ffcf6e;
+  --aura-core: #ffcf55;
+  --sunburn: rgb(96 58 14 / 0.62);
+  --famous-fill: linear-gradient(180deg, #ffcf3a 0%, #fff8d8 48%, #ffe27a 58%, #e9a516 100%);
+  --famous-halo: drop-shadow(0 0 5px rgb(255 205 70 / 0.85)) drop-shadow(0 0 16px rgb(255 185 40 / 0.55));
+  --famous-ink: #ffe7a0;
+  --crown-ink: #1f1200;
+  --crown-glow: rgb(255 196 64 / 0.7);
+  --crown-halo: rgb(255 214 120 / 0.45);
+  --stone-glow-blend: normal;
+  --stone-glow-strength: 0.42;
+  --wall-edge-light: rgb(255 252 244 / 0.85);
+  --wall-edge-dark: rgb(92 66 36 / 0.45);
+  --engrave-ink: #1f1203;
+  --engrave-lip: rgb(255 250 238 / 0.9);
+  --engrave-cut: rgb(70 48 20 / 0.38);
+  --engrave-gild: #1f1200;
+  --invite-ink: #300c02;
+  --veil-rgb: 52 36 18;
+  --wall-veil-top: 0.18;
+  --wall-veil: 0.32;
+  --wall-veil-bottom: 0.45;
+  --orb-x: 88%;
+  --orb-y: -6%;
+  --orb-size: 0px;
+  --orb-core: rgb(255 236 196 / 0.9);
+  --orb-shade: rgb(255 236 196 / 0.9);
+  --orb-halo: rgb(255 214 150 / 0.42);
+  --orb-reach: 46%;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+  --ease-monument: cubic-bezier(0.16, 1, 0.3, 1);
+  --header-offset: 5.75rem;
+}
+
+@media (min-width: 640px) {
+  :root,
+  [data-theme="daylight"],
+  [data-theme="moonlight"] {
+    --header-offset: 4rem;
+  }
+}
+
+[data-theme="moonlight"] {
+  --void: #05070b;
+  --ink: #080b12;
+  --stone: #0d111a;
+  --raised: #161c29;
+  --ash: #9aa5ba;
+  --mist: #cbd2df;
+  --paper: #eef1f7;
+  --bronze: #c6d5f0;
+  --ember: #ea845b;
+  --flame: #f3a57c;
+  --blood: #e8806f;
+  --on-ember: #0f1420;
+  --void-rgb: 5 7 11;
+  --ink-rgb: 8 11 18;
+  --stone-rgb: 13 17 26;
+  --raised-rgb: 22 28 41;
+  --paper-rgb: 238 241 247;
+  --bronze-rgb: 198 213 240;
+  --ember-rgb: 234 132 91;
+  --glow-cool-rgb: 150 170 210;
+  --wash-rgb: 0 0 0;
+  --wash-strength: 0.45;
+  --grain-opacity: 0.05;
+  --scheme: dark;
+  --glow-a-x: 18%;
+  --glow-a-y: 0%;
+  --glow-a: 0;
+  --glow-b-x: 14%;
+  --glow-b-y: 6%;
+  --glow-b: 0.1;
+  --glow-c-x: 86%;
+  --glow-c-y: 72%;
+  --glow-c: 0.05;
+  --masonry-opacity: 0.12;
+  --mineral-opacity: 0.22;
+  --line: rgb(var(--paper-rgb) / 0.12);
+  --line-strong: rgb(var(--paper-rgb) / 0.24);
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.35), 0 10px 28px -14px rgb(0 0 0 / 0.7);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.35), 0 20px 44px -18px rgb(0 0 0 / 0.8);
+  --carve-light: rgb(210 225 255 / 0.08);
+  --carve-dark: rgb(0 0 0 / 0.55);
+  --wall-image: url("/wall-moon.webp");
+  --wall-joint: #030303;
+  --stone-face-image: url("/stone-face-moon.webp");
+  --wall-stone-a: #1a1a1b;
+  --wall-stone-b: #121213;
+  --wall-light-color: #c9d6f2;
+  --wall-crack: rgb(0 0 0 / 0.5);
+  --crack-gap: #202022;
+  --crack-core: #000000;
+  --stone-glow: #b9cdf5;
+  --aura-core: #a9c4ff;
+  --sunburn: rgb(0 0 0 / 0.3);
+  --famous-fill: linear-gradient(180deg, #cfe0ff 0%, #ffffff 48%, #e8f0ff 58%, #a9c2f5 100%);
+  --famous-halo: drop-shadow(0 0 5px rgb(190 210 255 / 0.85)) drop-shadow(0 0 16px rgb(140 175 255 / 0.5));
+  --famous-ink: #e6eeff;
+  --crown-ink: #f4f8ff;
+  --crown-glow: rgb(170 205 255 / 0.85);
+  --crown-halo: rgb(140 180 255 / 0.5);
+  --stone-glow-blend: screen;
+  --stone-glow-strength: 0.32;
+  --wall-edge-light: rgb(200 215 245 / 0.28);
+  --wall-edge-dark: rgb(0 0 0 / 0.6);
+  --engrave-ink: #f3f6fd;
+  --engrave-lip: rgb(0 0 0 / 0.8);
+  --engrave-cut: rgb(0 0 0 / 0.85);
+  --engrave-gild: #e6eeff;
+  --invite-ink: #ea845b;
+  --veil-rgb: 2 3 5;
+  --wall-veil-top: 0.45;
+  --wall-veil: 0.62;
+  --wall-veil-bottom: 0.75;
+  --orb-x: 9%;
+  --orb-y: 27%;
+  --orb-size: 17px;
+  --orb-core: rgb(246 244 234 / 0.95);
+  --orb-shade: rgb(196 202 214 / 0.9);
+  --orb-halo: rgb(190 205 235 / 0.22);
+  --orb-reach: 30%;
+}
+
+@theme inline {
+  --color-void: var(--void);
+  --color-ink: var(--ink);
+  --color-stone: var(--stone);
+  --color-raised: var(--raised);
+  --color-ash: var(--ash);
+  --color-mist: var(--mist);
+  --color-paper: var(--paper);
+  --color-bronze: var(--bronze);
+  --color-ember: var(--ember);
+  --color-flame: var(--flame);
+  --color-blood: var(--blood);
+  --color-line: var(--line);
+  --color-on-ember: var(--on-ember);
+  --radius-tablet: var(--radius-lg);
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, "Times New Roman", serif;
+  --font-monument: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-hand: "Segoe Script", "Bradley Hand", cursive;
+  --font-hand-1: "Segoe Script", cursive;
+  --font-hand-2: "Bradley Hand", cursive;
+  --font-hand-3: "Segoe Script", cursive;
+  --font-hand-4: "Bradley Hand", cursive;
+  --font-hand-5: "Segoe Script", cursive;
+  --font-hand-6: "Bradley Hand", cursive;
+}
+
+html {
+  color-scheme: var(--scheme);
+  background: var(--stone);
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100dvh;
+  overflow-x: hidden;
+  color: var(--paper);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.55;
+  background-color: var(--stone);
+}
+
+::selection {
+  background: rgb(var(--ember-rgb) / 0.22);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ember);
+  outline-offset: 3px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 420;
+  letter-spacing: -0.015em;
+  font-variation-settings: "SOFT" 60, "opsz" 72;
+}
+
+.font-monument {
+  font-family: var(--font-monument), var(--font-display), ui-serif, Georgia, serif;
+  font-weight: 560;
+  letter-spacing: 0.04em;
+  font-variation-settings: "SOFT" 40, "opsz" 96;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.grain {
+  position: relative;
+}
+
+/* The ancient wall behind every page (scripts/generate-wall.py), under a veil of
+   page colour so text stays readable, with the sun or the moon above it. */
+.atmosphere {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background-color: var(--stone);
+  background-image: var(--wall-image);
+  background-size: cover;
+  background-position: center top;
+}
+
+.atmosphere::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(var(--veil-rgb) / var(--wall-veil-top)) 0%,
+    rgb(var(--veil-rgb) / var(--wall-veil)) 38%,
+    rgb(var(--veil-rgb) / var(--wall-veil-bottom)) 100%
+  );
+}
+
+.atmosphere-glow {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at calc(var(--orb-x) - var(--orb-size) * 0.35) calc(var(--orb-y) - var(--orb-size) * 0.35), var(--orb-core) 0, var(--orb-shade) calc(var(--orb-size) * 1.35), transparent calc(var(--orb-size) * 1.35 + 1px)),
+    radial-gradient(circle at var(--orb-x) var(--orb-y), var(--orb-halo) 0, transparent var(--orb-reach));
+}
+
+[data-theme="moonlight"] .atmosphere-glow::after {
+  /* a faint scatter of stars above the wall */
+  content: "";
+  position: absolute;
+  inset: 0 0 55% 0;
+  opacity: 0.55;
+  background-image:
+    radial-gradient(1px 1px at 22% 18%, rgb(255 255 255 / 0.8), transparent),
+    radial-gradient(1px 1px at 38% 8%, rgb(255 255 255 / 0.6), transparent),
+    radial-gradient(1.4px 1.4px at 61% 14%, rgb(255 255 255 / 0.7), transparent),
+    radial-gradient(1px 1px at 74% 26%, rgb(255 255 255 / 0.5), transparent),
+    radial-gradient(1px 1px at 86% 9%, rgb(255 255 255 / 0.75), transparent),
+    radial-gradient(1.2px 1.2px at 52% 30%, rgb(255 255 255 / 0.45), transparent),
+    radial-gradient(1px 1px at 93% 34%, rgb(255 255 255 / 0.5), transparent);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .atmosphere {
+    background-image: none;
+  }
+}
+
+.grain::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  opacity: var(--grain-opacity);
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ——— Type ——— */
+
+.kicker {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ash);
+}
+
+.lede {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--mist);
+  text-wrap: pretty;
+}
+
+/* ——— Controls ——— */
+
+/* Friendly stone: soft corners everywhere, pills for actions. */
+.field,
+.inscribe,
+.theme-menu,
+.countdown-bar,
+.milestone-toast {
+  border-radius: var(--radius-sm);
+}
+
+.panel,
+.dialog-sheet,
+.pay-plaque,
+.edition-plaque,
+.empty-monument,
+.rite-step,
+.hero-stats div,
+.archive-exhibit {
+  border-radius: var(--radius-md);
+}
+
+.btn {
+  border-radius: var(--radius-pill);
+}
+
+.btn {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0 1.5rem;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  touch-action: manipulation;
+  transition:
+    background-color 180ms var(--ease-monument),
+    color 180ms var(--ease-monument),
+    border-color 180ms var(--ease-monument),
+    box-shadow 180ms var(--ease-monument),
+    transform 180ms var(--ease-monument),
+    opacity 180ms;
+}
+
+@media (min-width: 640px) {
+  .btn {
+    min-height: 3.25rem;
+    padding: 0 1.75rem;
+    font-size: 1rem;
+  }
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.38;
+}
+
+.btn-primary,
+.btn-ember {
+  background: var(--ember);
+  color: var(--on-ember);
+  border: 1px solid var(--ember);
+  box-shadow: var(--shadow-soft);
+}
+
+.btn-primary:hover:not(:disabled),
+.btn-ember:hover:not(:disabled) {
+  background: var(--flame);
+  border-color: var(--flame);
+  color: var(--on-ember);
+  box-shadow: var(--shadow-lift);
+  transform: translateY(-1px);
+}
+
+.btn-line {
+  border: 1px solid var(--line-strong);
+  color: var(--paper);
+  background: rgb(var(--stone-rgb) / 0.6);
+}
+
+.btn-line:hover:not(:disabled) {
+  border-color: var(--ember);
+  color: var(--paper);
+  background: var(--stone);
+}
+
+.btn-ghost {
+  color: var(--mist);
+  background: transparent;
+  box-shadow: none;
+  min-height: 2.75rem;
+  padding: 0 0.25rem;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  color: var(--paper);
+}
+
+.field {
+  min-height: 3rem;
+  width: 100%;
+  border: 1px solid var(--line-strong);
+  background: var(--stone);
+  padding: 0 0.95rem;
+  color: var(--paper);
+  transition: border-color 180ms var(--ease-monument);
+}
+
+.field:focus {
+  outline: none;
+  border-color: var(--ember);
+  box-shadow: 0 0 0 3px rgb(var(--ember-rgb) / 0.15);
+}
+
+.field:focus-visible {
+  outline: 2px solid var(--ember);
+  outline-offset: 3px;
+}
+
+select.field {
+  color-scheme: var(--scheme);
+}
+
+.panel {
+  border: 1px solid var(--line);
+  background: rgb(var(--stone-rgb) / 0.78);
+}
+
+.inscribe {
+  position: relative;
+  border: 1px solid var(--line);
+  background: rgb(var(--ink-rgb) / 0.58);
+  box-shadow: inset 0 1px 0 rgb(var(--paper-rgb) / 0.04);
+  hanging-punctuation: first last;
+  transition: border-color 200ms var(--ease-monument);
+}
+
+.inscribe:hover {
+  border-color: rgb(var(--bronze-rgb) / 0.38);
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding: 0 0.65rem;
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ash);
+  transition: color 160ms var(--ease-monument);
+}
+
+.nav-link:hover {
+  color: var(--paper);
+}
+
+.nav-link[data-active="true"] {
+  color: var(--paper);
+}
+
+.nav-link[data-active="true"]::after {
+  content: "";
+  position: absolute;
+  right: 0.65rem;
+  bottom: 0.45rem;
+  left: 0.65rem;
+  height: 1px;
+  background: var(--ember);
+}
+
+/* ——— Countdown ——— */
+
+.countdown-hero {
+  text-align: center;
+}
+
+.countdown-hero .kicker {
+  margin-bottom: 0.85rem;
+}
+
+.countdown-cells {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.15rem;
+}
+
+.countdown-slot {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.15rem;
+}
+
+.countdown-cell {
+  display: flex;
+  min-width: 3.6rem;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.1rem 0.15rem 0.4rem;
+  border-bottom: 1px solid rgb(var(--paper-rgb) / 0.16);
+}
+
+.countdown-colon {
+  display: none;
+  padding-top: 0.08em;
+  font-family: var(--font-mono);
+  font-size: clamp(2.1rem, 8vw, 5.4rem);
+  line-height: 0.9;
+  color: rgb(var(--bronze-rgb) / 0.5);
+}
+
+@media (min-width: 640px) {
+  .countdown-cells {
+    gap: 0.35rem;
+  }
+
+  .countdown-slot {
+    gap: 0.45rem;
+  }
+
+  .countdown-cell {
+    min-width: 6.25rem;
+  }
+
+  .countdown-colon {
+    display: block;
+  }
+}
+
+.countdown-digit {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(2.75rem, 12vw, 7.25rem);
+  line-height: 0.86;
+  letter-spacing: -0.04em;
+  color: var(--paper);
+}
+
+.countdown-unit {
+  margin-top: 0.45rem;
+  font-size: 0.625rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ash);
+}
+
+.countdown-bar {
+  display: inline-flex;
+  min-width: 0;
+  align-items: baseline;
+  gap: 0.75rem;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-bar-digits {
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  color: var(--paper);
+}
+
+@media (min-width: 640px) {
+  .countdown-bar-digits {
+    font-size: 1.05rem;
+  }
+}
+
+.countdown-bar[data-presentation="final-hour"] {
+  border-color: rgb(var(--ember-rgb) / 0.45);
+}
+
+.countdown-bar[data-presentation="final-ten"],
+.countdown-bar[data-presentation="final-minute"],
+.countdown-bar[data-presentation="final-seconds"] {
+  border-color: var(--blood);
+}
+
+.countdown-bar[data-presentation="final-minute"] .countdown-bar-digits,
+.countdown-bar[data-presentation="final-seconds"] .countdown-bar-digits {
+  font-size: 1.25rem;
+  color: var(--blood);
+}
+
+.countdown-bar[data-presentation="final-seconds"] .countdown-bar-digits {
+  font-size: 1.7rem;
+  letter-spacing: -0.04em;
+}
+
+.countdown-digit-urgent {
+  color: var(--ember);
+  text-shadow: none;
+}
+
+.countdown-final-seconds {
+  color: var(--blood);
+  text-shadow: none;
+}
+
+/* ——— Wall density ——— */
+
+.wall-columns {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-auto-flow: row;
+  align-items: stretch;
+  gap: 0.5rem;
+  transition: none;
+}
+
+@media (min-width: 560px) {
+  .wall-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+}
+
+@media (min-width: 960px) {
+  .wall-columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.7rem;
+  }
+}
+
+@media (min-width: 1400px) {
+  .wall-columns {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.7rem;
+  }
+}
+
+.wall-card {
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.wall-card .message-text {
+  flex: 1 1 auto;
+}
+
+.wall-card-fresh {
+  box-shadow: inset 2px 0 0 var(--ember);
+}
+
+.wall-card-featured {
+  grid-column: 1 / -1;
+  padding: 1.5rem 1.2rem !important;
+  border-color: rgb(var(--bronze-rgb) / 0.42);
+  background: rgb(var(--ink-rgb) / 0.72);
+}
+
+@media (min-width: 720px) {
+  .wall-card-featured {
+    padding: 1.75rem 1.5rem !important;
+  }
+}
+
+.wall-shimmer {
+  background-image: linear-gradient(
+    90deg,
+    var(--raised) 0%,
+    var(--stone) 45%,
+    var(--raised) 90%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+.live-dot {
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--ember);
+  box-shadow: 0 0 10px rgb(var(--ember-rgb) / 0.62);
+  animation: live-dot 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .grain::before {
+    display: none;
+  }
+
+  .atmosphere-glow,
+  .hero-urgency-veil {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes tick-in {
+  from {
+    opacity: 0.35;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes message-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ember-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes freeze-veil {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes monument-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ember-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes live-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.72);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-tick {
+  animation: tick-in 180ms ease-out;
+}
+
+.animate-message-in {
+  animation: message-in 420ms ease-out;
+}
+
+.animate-ember {
+  animation: ember-pulse 280ms ease-out;
+}
+
+.animate-monument {
+  animation: monument-rise 720ms var(--ease-monument);
+}
+
+.animate-ember-draw {
+  transform-origin: center;
+  animation: ember-draw 640ms var(--ease-monument) 120ms both;
+}
+
+/* ——— Wall chrome ——— */
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: rgb(var(--void-rgb) / 0.94);
+  backdrop-filter: blur(8px);
+}
+
+.site-header-inner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  width: 100%;
+  max-width: 72rem;
+  min-height: 3.25rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.site-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.site-header-theme {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 639px) {
+  .site-header-inner {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 3.25rem 2.5rem;
+    min-height: 0;
+  }
+
+  .wordmark {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .site-header-theme {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .site-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    border-top: 1px solid var(--line);
+    margin-inline: -1rem;
+    padding-inline: 0.35rem;
+  }
+
+  .nav-link {
+    flex: 1;
+    justify-content: center;
+    padding-inline: 0.35rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .site-header-inner {
+    min-height: 4rem;
+    padding-inline: 1.5rem;
+  }
+
+  .site-nav {
+    justify-content: flex-end;
+    overflow: visible;
+  }
+}
+
+.wall-chrome {
+  top: var(--header-offset);
+  border-bottom: 1px solid var(--line);
+  background: rgb(var(--void-rgb) / 0.94);
+  backdrop-filter: blur(8px);
+}
+
+.wall-dock {
+  border-top: 1px solid var(--line);
+  background: rgb(var(--void-rgb) / 0.96);
+}
+
+.milestone-feed {
+  margin-top: 0.65rem;
+}
+
+.milestone-toast {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  z-index: 50;
+  width: min(24rem, calc(100vw - 2rem));
+  border: 1px solid rgb(var(--bronze-rgb) / 0.4);
+  background: var(--ink);
+  padding: 1.35rem 1.4rem 1.1rem;
+  box-shadow: 0 16px 40px rgb(0 0 0 / 0.35);
+}
+
+@media (min-width: 640px) {
+  .milestone-toast {
+    bottom: 1.5rem;
+  }
+}
+
+.wall-tabs {
+  display: flex;
+  gap: 0.15rem;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+  scrollbar-width: none;
+}
+
+.wall-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.wall-tab {
+  position: relative;
+  display: inline-flex;
+  min-height: 2.75rem;
+  flex-shrink: 0;
+  align-items: center;
+  padding: 0 0.85rem;
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ash);
+  transition: color 160ms var(--ease-monument);
+}
+
+.wall-tab:hover {
+  color: var(--paper);
+}
+
+.wall-tab[data-state="active"] {
+  color: var(--paper);
+}
+
+.wall-tab[data-state="active"]::after {
+  content: "";
+  position: absolute;
+  right: 0.7rem;
+  bottom: 0;
+  left: 0.7rem;
+  height: 2px;
+  background: var(--ember);
+  box-shadow: 0 0 12px rgb(var(--ember-rgb) / 0.7);
+}
+
+.pay-plaque {
+  border: 1px solid rgb(var(--bronze-rgb) / 0.32);
+  background: rgb(var(--ink-rgb) / 0.72);
+  box-shadow: inset 0 1px 0 rgb(var(--paper-rgb) / 0.05);
+}
+
+.wall-key-well {
+  border: 1px solid rgb(var(--bronze-rgb) / 0.28);
+  background: rgb(var(--void-rgb) / 0.45);
+}
+
+.wall-key-value {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.dialog-overlay {
+  background: rgb(var(--void-rgb) / 0.88);
+}
+
+.dialog-sheet {
+  border-color: var(--line);
+  background: var(--ink);
+  box-shadow: 0 -16px 48px rgb(0 0 0 / 0.4);
+  overscroll-behavior: contain;
+}
+
+.dialog-sheet-flow {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-bottom: 0;
+}
+
+.dialog-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 0.75rem;
+}
+
+.dialog-dock {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-inline: -1.25rem;
+  padding: 0.75rem 1.25rem max(0.75rem, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--ink);
+}
+
+.dialog-dock .btn-ghost {
+  min-height: 2.75rem;
+}
+
+.dialog-dock-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--mist);
+}
+
+.dialog-alert {
+  border: 1px solid rgb(var(--ember-rgb) / 0.35);
+  background: rgb(180 55 48 / 0.12);
+}
+
+@media (min-width: 640px) {
+  .dialog-dock {
+    margin-inline: -2rem;
+    padding-inline: 2rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .dialog-sheet-flow {
+    height: var(--sheet-height, 92dvh);
+    max-height: var(--sheet-height, 92dvh);
+  }
+
+  .composer-field {
+    min-height: 88px;
+    max-height: 132px;
+    font-size: 1.125rem;
+  }
+
+}
+
+.fire-mark {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid transparent;
+  padding: 0 0.45rem;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8125rem;
+  color: var(--mist);
+  transition:
+    border-color 160ms var(--ease-monument),
+    color 160ms var(--ease-monument);
+}
+
+.fire-mark:hover:not(:disabled) {
+  color: var(--flame);
+}
+
+.fire-mark:focus-visible {
+  outline: 2px solid var(--bronze);
+  outline-offset: 3px;
+}
+
+.fire-mark:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.fire-mark-sealed {
+  cursor: default;
+  opacity: 1;
+  color: var(--mist);
+}
+
+.fire-mark-sealed:hover {
+  color: var(--mist);
+}
+
+.empty-monument {
+  border: 1px solid var(--line);
+  background: rgb(var(--ink-rgb) / 0.4);
+  padding: 3.5rem 1.5rem;
+  text-align: center;
+}
+
+.title-rule {
+  height: 1px;
+  width: 4.5rem;
+  background: linear-gradient(90deg, var(--ember), var(--bronze));
+}
+
+.step-rule {
+  border-left: 1px solid rgb(var(--bronze-rgb) / 0.32);
+  padding-left: 1rem;
+}
+
+.faq-trigger {
+  font-family: var(--font-monument), var(--font-display), ui-serif, Georgia, serif;
+  letter-spacing: 0.01em;
+  transition: color 180ms var(--ease-monument);
+}
+
+.faq-trigger:hover {
+  color: var(--bronze);
+}
+
+.faq-trigger[data-state="open"] {
+  color: var(--paper);
+}
+
+.faq-trigger[data-state="open"] .faq-mark {
+  transform: rotate(45deg);
+  color: var(--ember);
+}
+
+.faq-mark {
+  display: inline-block;
+  transition: transform 220ms var(--ease-monument), color 180ms var(--ease-monument);
+}
+
+[data-theme="daylight"] .grain::before {
+  mix-blend-mode: multiply;
+}
+
+[data-theme="daylight"] .atmosphere {
+  box-shadow: inset 0 -70px 90px rgb(var(--wash-rgb) / var(--wash-strength));
+}
+
+.theme-switch {
+  position: relative;
+}
+
+.theme-switch-button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  color: var(--bronze);
+  transition: background-color 160ms var(--ease-monument);
+}
+
+.theme-switch-button:hover {
+  background: rgb(var(--paper-rgb) / 0.06);
+}
+
+.theme-option-icon {
+  display: inline-flex;
+  width: 2rem;
+  flex-shrink: 0;
+  justify-content: center;
+  color: var(--bronze);
+}
+
+.theme-option-split {
+  display: inline-flex;
+  gap: 1px;
+}
+
+.theme-option-split svg {
+  width: 13px;
+  height: 13px;
+}
+
+.theme-dot {
+  display: block;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  box-shadow: 0 0 0 1px rgb(var(--paper-rgb) / 0.18);
+}
+
+.theme-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.4rem);
+  z-index: 50;
+  width: min(17.5rem, calc(100vw - 1.5rem));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--stone);
+  box-shadow: var(--shadow-lift);
+  padding: 0.45rem;
+}
+
+.theme-option {
+  display: flex;
+  width: 100%;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--radius-sm);
+  text-align: left;
+  color: var(--mist);
+  transition: background-color 160ms var(--ease-monument), color 160ms var(--ease-monument);
+}
+
+.theme-option:hover,
+.theme-option[data-active="true"] {
+  background: rgb(var(--paper-rgb) / 0.05);
+  color: var(--paper);
+}
+
+.theme-option[data-active="true"] {
+  box-shadow: inset 2px 0 0 var(--ember);
+}
+
+@media (max-width: 389px) {
+  .countdown-cell {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .countdown-digit {
+    font-size: 2.35rem;
+  }
+
+  .wordmark {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+  }
+
+  .nav-link {
+    padding: 0 0.2rem;
+    font-size: 0.625rem;
+    letter-spacing: 0.08em;
+  }
+
+  .hero-pitch {
+    font-size: 0.8rem;
+    gap: 0.22rem;
+  }
+
+  .tagline-line {
+    font-size: 0.92rem;
+    letter-spacing: 0.12em;
+  }
+
+  .hero-monument {
+    padding-inline: 0.85rem;
+  }
+}
+
+/* ——— Monument stage ——— */
+
+.hero-wall {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background-color: #12110f;
+}
+
+.hero-intro {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-stone {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: #1a1916;
+  background-image: url("/hero-stone.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.hero-stone,
+.hero-wall .monument-viewport {
+  transition: opacity 720ms var(--ease-monument);
+}
+
+.hero-wall[data-intro="playing"] .hero-stone,
+.hero-wall[data-intro="playing"] .monument-viewport {
+  opacity: 0;
+}
+
+.hero-wall[data-intro="done"] .hero-stone,
+.hero-wall[data-intro="done"] .monument-viewport {
+  opacity: 1;
+}
+
+.hero-wall .monument-viewport {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero-wall .monument-canvas {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+}
+
+.hero-wall .monument-sentence {
+  cursor: default;
+  color: rgb(22 18 16 / 0.86);
+  font-size: clamp(1.2rem, 2.4vw, 1.7rem) !important;
+  font-weight: 700;
+  line-height: 1.4 !important;
+  mix-blend-mode: multiply;
+  text-shadow:
+    -1px -1px 0 rgb(0 0 0 / 0.88),
+    -2px -2px 1px rgb(0 0 0 / 0.5),
+    1px 1px 0 rgb(230 220 204 / 0.24),
+    2px 2px 2px rgb(0 0 0 / 0.26);
+}
+
+.hero-wall .monument-sentence.is-carving {
+  animation: carve-in 1.4s var(--ease-monument) both;
+}
+
+@keyframes carve-in {
+  from {
+    opacity: 0;
+    filter: blur(1.5px);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+  }
+}
+
+.about-film {
+  position: relative;
+  margin: 0 auto;
+  max-width: 72rem;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background: #0a0a0c;
+  aspect-ratio: 16 / 9;
+}
+
+.about-film-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-wall::before,
+.hero-wall::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.hero-wall::before {
+  background: linear-gradient(180deg, rgb(0 0 0 / 0.2) 0%, transparent 14%);
+}
+
+.hero-wall::after {
+  background: linear-gradient(180deg, transparent 82%, rgb(0 0 0 / 0.22) 100%);
+}
+
+.hero-monument {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: calc(100dvh - var(--header-offset));
+  flex-direction: column;
+  justify-content: center;
+  overflow: clip;
+  padding: 1.75rem 1rem 2.25rem;
+  padding-bottom: max(2.25rem, env(safe-area-inset-bottom));
+}
+
+@media (min-width: 640px) {
+  .hero-monument {
+    padding: 4rem 1.5rem 5rem;
+  }
+}
+
+@media (max-height: 740px) {
+  .hero-monument {
+    min-height: 0;
+    padding-block: 1.75rem 2rem;
+  }
+
+  .monument-wall {
+    font-size: clamp(3.1rem, 13vw, 7.5rem);
+  }
+
+  .hero-clock {
+    margin-top: 0.95rem;
+  }
+
+  .hero-clock .countdown-digit {
+    font-size: clamp(2rem, 8vw, 4.4rem);
+  }
+
+  .countdown-final-minute .countdown-final-seconds {
+    font-size: clamp(3.2rem, 16vw, 6.5rem);
+  }
+
+  .hero-actions {
+    margin-top: 1.15rem;
+  }
+}
+
+.hero-stage {
+  position: relative;
+  z-index: 2;
+  margin-inline: auto;
+  width: 100%;
+  max-width: 72rem;
+  padding: 1.35rem 0.75rem 1.5rem;
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .hero-stage {
+    padding: 2.15rem 1.5rem 2.35rem;
+  }
+}
+
+.hero-stage::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 18% 6% 12%;
+  z-index: -1;
+  background: radial-gradient(ellipse 58% 52% at 50% 48%, rgb(0 0 0 / 0.26), transparent 76%);
+}
+
+.hero-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ember);
+}
+
+.monument-title {
+  margin-top: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 0.78;
+}
+
+.monument-the {
+  font-family: var(--font-monument), var(--font-display), ui-serif, Georgia, serif;
+  font-size: clamp(1.15rem, 3.6vw, 2rem);
+  font-weight: 600;
+  letter-spacing: 0.7em;
+  color: var(--bronze);
+  text-indent: 0.7em;
+}
+
+.monument-wall {
+  margin-top: 0.12em;
+  font-family: var(--font-monument), var(--font-display), ui-serif, Georgia, serif;
+  font-size: clamp(4rem, 17vw, 12rem);
+  font-weight: 700;
+  letter-spacing: 0.045em;
+  color: var(--paper);
+  text-shadow: 0 2px 0 rgb(0 0 0 / 0.55), 0 22px 48px rgb(0 0 0 / 0.38);
+}
+
+.monument-title[data-custom="true"] {
+  line-height: 0.95;
+}
+
+.monument-title[data-custom="true"] .monument-wall {
+  font-size: clamp(2.2rem, 8vw, 5.5rem);
+  letter-spacing: 0.08em;
+  text-align: center;
+  max-width: 16ch;
+}
+
+.monument-rule {
+  width: 9.5rem;
+  height: 2px;
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.12),
+    0 -1px 0 rgb(0 0 0 / 0.5);
+}
+
+.monument-tagline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 1.15rem;
+}
+
+.tagline-line {
+  font-family: var(--font-monument), var(--font-display), ui-serif, Georgia, serif;
+  font-size: clamp(1.12rem, 3.4vw, 1.85rem);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  line-height: 1.15;
+  color: var(--bronze);
+}
+
+.hero-clock {
+  margin-top: 1.55rem;
+}
+
+.hero-clock .countdown-digit {
+  font-size: clamp(3.1rem, 13vw, 8rem);
+}
+
+.hero-pitch {
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+  margin: 1rem auto 0;
+  max-width: 34rem;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(0.84rem, 1.9vw, 1.05rem);
+  line-height: 1.5;
+  color: var(--mist);
+  text-wrap: balance;
+}
+
+.hero-pitch li + li {
+  color: var(--mist);
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+  margin: 1rem auto 0;
+  width: min(100%, 22rem);
+}
+
+.hero-stats div {
+  border: none;
+  background: none;
+  padding: 0.15rem 0.75rem;
+}
+
+.hero-stats div + div {
+  border-left: 1px solid var(--line);
+}
+
+.hero-stats dt {
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ash);
+}
+
+.hero-stats dd {
+  margin-top: 0.28rem;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: clamp(1.6rem, 4.4vw, 2.25rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--paper);
+}
+
+.hero-clock-live .countdown-digit {
+  text-shadow: none;
+}
+
+.hero-urgency-veil {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  background: radial-gradient(
+    ellipse 70% 58% at 50% 42%,
+    rgb(var(--ember-rgb) / 0.16),
+    transparent 72%
+  );
+}
+
+.hero-monument[data-presentation="final-hour"] .hero-urgency-veil {
+  opacity: 0.7;
+}
+
+.hero-monument[data-presentation="final-ten"] .hero-urgency-veil,
+.hero-monument[data-presentation="final-minute"] .hero-urgency-veil,
+.hero-monument[data-presentation="final-seconds"] .hero-urgency-veil {
+  opacity: 1;
+  animation: ember-breathe 4.8s ease-in-out infinite alternate;
+}
+
+.hero-monument[data-presentation="final-minute"] .hero-urgency-veil,
+.hero-monument[data-presentation="final-seconds"] .hero-urgency-veil {
+  background:
+    radial-gradient(ellipse 55% 48% at 50% 42%, rgb(var(--ember-rgb) / 0.22), transparent 70%),
+    rgb(0 0 0 / 0.28);
+}
+
+.hero-monument[data-presentation="final-minute"] .monument-tagline,
+.hero-monument[data-presentation="final-minute"] .hero-pitch,
+.hero-monument[data-presentation="final-minute"] .hero-stats,
+.hero-monument[data-presentation="final-minute"] .hero-activity,
+.hero-monument[data-presentation="final-minute"] .hero-trust,
+.hero-monument[data-presentation="final-seconds"] .monument-tagline,
+.hero-monument[data-presentation="final-seconds"] .hero-pitch,
+.hero-monument[data-presentation="final-seconds"] .hero-stats,
+.hero-monument[data-presentation="final-seconds"] .hero-activity,
+.hero-monument[data-presentation="final-seconds"] .hero-trust {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.countdown-final-minute .countdown-final-seconds {
+  font-size: clamp(4.8rem, 24vw, 13rem);
+  letter-spacing: -0.06em;
+  line-height: 0.82;
+}
+
+.hero-monument[data-presentation="final-seconds"] .countdown-final-seconds {
+  font-size: clamp(6.2rem, 32vw, 16rem);
+  animation: none;
+}
+
+.countdown-final-minute .countdown-unit {
+  margin-top: 0.7rem;
+  color: var(--blood);
+}
+
+.hero-monument[data-presentation="final-hour"] .countdown-digit,
+.hero-monument[data-presentation="final-ten"] .countdown-digit {
+  color: var(--ember);
+}
+
+.hero-monument[data-presentation="closed"] .hero-urgency-veil {
+  opacity: 1;
+  background: radial-gradient(ellipse 70% 60% at 50% 52%, rgb(0 0 0 / 0.1), transparent 78%);
+  animation: none;
+}
+
+.hero-remain-notice {
+  color: var(--flame);
+}
+
+.hero-concept,
+.hero-activity,
+.hero-urgency-copy {
+  margin-inline: auto;
+  max-width: 36rem;
+}
+
+.hero-concept {
+  margin-top: 1.35rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--mist);
+}
+
+.hero-activity {
+  margin-top: 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ash);
+}
+
+.hero-witness {
+  margin: 1.15rem auto 0;
+  max-width: 32rem;
+  text-align: left;
+}
+
+.hero-witness blockquote {
+  margin: 0;
+  font-family: var(--font-display), ui-serif, Georgia, serif;
+  font-size: clamp(1.05rem, 2.4vw, 1.35rem);
+  line-height: 1.35;
+  color: var(--paper);
+  text-wrap: pretty;
+}
+
+.hero-witness figcaption {
+  margin-top: 0.55rem;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+
+.hero-urgency-copy {
+  margin-top: 0.85rem;
+  font-family: var(--font-monument), var(--font-display), ui-serif, Georgia, serif;
+  font-size: clamp(0.8rem, 2vw, 1.05rem);
+  letter-spacing: 0.12em;
+  color: var(--bronze);
+}
+
+.hero-closed,
+.closed-monument {
+  margin-top: 1.4rem;
+}
+
+.closed-monument-kicker,
+.hero-closed-title {
+  font-family: var(--font-monument), var(--font-display), ui-serif, Georgia, serif;
+  font-size: clamp(1.15rem, 3.4vw, 1.85rem);
+  letter-spacing: 0.16em;
+  color: var(--paper);
+}
+
+.closed-monument-census {
+  margin-top: 1rem;
+  font-family: var(--font-monument), var(--font-display), ui-serif, Georgia, serif;
+  font-size: clamp(1.35rem, 4vw, 2.15rem);
+  letter-spacing: 0.12em;
+  color: var(--bronze);
+}
+
+.closed-monument-lock,
+.hero-closed-lock {
+  margin-top: 0.7rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+
+.closed-monument-review {
+  margin: 1rem auto 0;
+  max-width: 28rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--ash);
+}
+
+.closed-monument-cta {
+  margin-top: 1.5rem;
+}
+
+.event-freeze {
+  animation: none;
+  border: 1px solid rgb(var(--bronze-rgb) / 0.28);
+  background: rgb(var(--ink-rgb) / 0.45);
+}
+
+.event-freeze .closed-monument {
+  margin-top: 0;
+}
+
+.wall-chrome[data-presentation="final-minute"] .countdown-bar-digits,
+.wall-chrome[data-presentation="final-seconds"] .countdown-bar-digits {
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-share {
+  margin-inline: auto;
+  margin-top: 1.25rem;
+  width: 100%;
+  max-width: 28rem;
+}
+
+.wall-chrome[data-presentation="final-hour"],
+.wall-chrome[data-presentation="final-ten"],
+.wall-chrome[data-presentation="final-minute"],
+.wall-chrome[data-presentation="final-seconds"] {
+  box-shadow: inset 0 -1px 0 rgb(var(--ember-rgb) / 0.28);
+}
+
+@keyframes ember-breathe {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.65rem;
+}
+
+.hero-cta.btn-primary {
+  min-height: 3.35rem;
+  letter-spacing: 0.24em;
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.35);
+}
+
+@media (min-width: 640px) {
+  .hero-cta.btn-primary {
+    min-height: 3.75rem;
+  }
+}
+
+.hero-trust {
+  margin-top: 1rem;
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ash);
+}
+
+.hero-stage .kicker {
+  color: var(--ash);
+}
+
+@media (min-width: 640px) {
+  .hero-actions {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .hero-cta,
+  .hero-secondary {
+    min-width: 15.5rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .hero-monument,
+  .section-monument:has(.hero-cta-thumb) {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+
+  .hero-cta-thumb {
+    position: fixed;
+    left: 1rem;
+    right: 1rem;
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+    z-index: 35;
+    width: auto;
+    min-height: 3.25rem;
+  }
+
+  .message-page {
+    padding-bottom: max(3.5rem, calc(2rem + env(safe-area-inset-bottom)));
+  }
+}
+
+.stat-row {
+  position: relative;
+  z-index: 2;
+  border-block: 1px solid var(--line-strong);
+  background: rgb(var(--ink-rgb) / 0.62);
+}
+
+.stat-tablet {
+  padding: 1.15rem 0.6rem 1.05rem;
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .stat-tablet {
+    padding: 1.7rem 1.5rem 1.5rem;
+    box-shadow: inset -1px 0 0 rgb(var(--bronze-rgb) / 0.14);
+  }
+
+  .stat-tablet:last-child {
+    box-shadow: none;
+  }
+}
+
+.stat-value {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: clamp(1.55rem, 5vw, 3rem);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.section-monument {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 72rem;
+  padding: 4.5rem 1rem;
+}
+
+@media (min-width: 640px) {
+  .section-monument {
+    padding: 5.5rem 1.5rem;
+  }
+}
+
+.section-head {
+  max-width: 40rem;
+}
+
+.section-title,
+.permanence-title {
+  margin-top: 0.7rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--paper);
+  text-wrap: balance;
+}
+
+.section-title {
+  font-size: clamp(1.85rem, 4.2vw, 2.85rem);
+}
+
+.permanence-title {
+  max-width: 42rem;
+  font-size: clamp(2.15rem, 5.8vw, 4.2rem);
+}
+
+.rite-band,
+.shrine-band {
+  border-block: 1px solid var(--line);
+}
+
+.rite-band,
+.shrine-band {
+  background: rgb(var(--ink-rgb) / 0.28);
+}
+
+.note-desk {
+  display: grid;
+  gap: 2.25rem;
+}
+
+@media (min-width: 960px) {
+  .note-desk {
+    grid-template-columns: minmax(16rem, 0.88fr) minmax(20rem, 1.12fr);
+    align-items: start;
+    gap: 3.5rem;
+  }
+}
+
+.note-plaque {
+  padding: 1.45rem 1.2rem 1.55rem;
+}
+
+@media (min-width: 640px) {
+  .note-plaque {
+    padding: 1.85rem 1.75rem 1.95rem;
+  }
+}
+
+.note-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.note-choice {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  padding: 0 0.95rem;
+  border: 1px solid var(--line);
+  background: rgb(var(--void-rgb) / 0.55);
+  color: var(--ash);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    border-color 180ms var(--ease-monument),
+    color 180ms var(--ease-monument);
+}
+
+.note-choice:hover {
+  border-color: var(--line-strong);
+  color: var(--paper);
+}
+
+.note-choice:has(:checked),
+.note-choice[data-active="true"] {
+  border-color: rgb(var(--bronze-rgb) / 0.72);
+  color: var(--paper);
+  box-shadow: inset 2px 0 0 var(--bronze);
+}
+
+.note-choice:focus-within {
+  outline: 2px solid var(--bronze);
+  outline-offset: 3px;
+}
+
+.note-field {
+  min-height: 10.75rem;
+  resize: none;
+  padding: 0.95rem 1rem;
+  font-family: var(--font-display), ui-serif, Georgia, serif;
+  font-size: 1.2rem;
+  line-height: 1.45;
+}
+
+.note-field::placeholder {
+  color: var(--ash);
+  opacity: 0.62;
+}
+
+.note-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.55rem;
+}
+
+.rite-step {
+  border: none;
+  border-left: 1px solid rgb(var(--bronze-rgb) / 0.38);
+  background: none;
+  box-shadow: none;
+  padding: 0.15rem 0 0.25rem 1.15rem;
+}
+
+.rite-num {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--bronze);
+}
+
+.rite-title {
+  margin-top: 1.1rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.6vw, 1.85rem);
+  line-height: 1.15;
+  color: var(--paper);
+}
+
+.shrine-plaque {
+  position: relative;
+}
+
+.monument-page {
+  background: rgb(var(--void-rgb) / 0.35);
+}
+
+#content:has(.monument-surface) {
+  min-height: 0;
+}
+
+.monument-surface {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  max-height: calc(100dvh - 8rem);
+  padding: 0;
+}
+
+.monument-viewport {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  place-items: center;
+  overflow: hidden;
+}
+
+.monument-canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  overflow: hidden;
+}
+
+/* The Monument grows by whole screens; past the first, it scrolls (wiki ISSUE-002). */
+.monument-viewport.is-tall {
+  display: block;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.monument-viewport.is-tall .monument-canvas {
+  max-height: none;
+}
+
+.monument-sentence {
+  position: absolute;
+  margin: 0;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  overflow-wrap: anywhere;
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.monument-sentence:hover,
+.monument-sentence:focus-visible {
+  color: var(--mist);
+}
+
+.monument-sentence.is-removed {
+  color: var(--ash);
+  font-style: italic;
+}
+
+.monument-tooltip {
+  z-index: 80;
+  max-width: min(22rem, calc(100vw - 1.5rem));
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--bronze);
+  background: color-mix(in srgb, var(--void) 94%, black);
+  color: var(--paper);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+.monument-tooltip-quote {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.monument-tooltip-meta {
+  margin: 0.55rem 0 0;
+  color: var(--bronze);
+  font-family: var(--font-monument), var(--font-mono), monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.living-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  background: var(--stone);
+  padding: 0.75rem 1rem 1rem;
+}
+
+.living-overlay-bar {
+  display: flex;
+  justify-content: flex-end;
+  padding-bottom: 0.5rem;
+}
+
+.living-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.living-wall {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.living-sentence {
+  position: absolute;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 0 8px 0 0;
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.living-sentence-text {
+  color: inherit;
+  text-decoration: none;
+}
+
+.living-sentence.is-removed,
+.living-sentence.is-removed .living-sentence-text {
+  color: var(--ash);
+  font-style: italic;
+}
+
+.living-sentence .fire-mark {
+  margin-top: 0.2rem;
+  opacity: 0;
+  transform: scale(0.85);
+  transform-origin: left center;
+}
+
+.living-sentence:hover .fire-mark,
+.living-sentence:focus-within .fire-mark {
+  opacity: 1;
+}
+
+#content:has(.living-wall) {
+  min-height: 0;
+  overflow: hidden;
+}
+
+body:has(.living-wall) {
+  overflow: hidden;
+}
+
+body:has(.living-wall) .site-footer {
+  display: none;
+}
+
+@media (max-width: 430px) {
+  .monument-page {
+    padding-inline: 1rem;
+  }
+
+  .monument-page dl {
+    grid-template-columns: 1fr;
+  }
+
+  .monument-meta {
+    letter-spacing: 0.1em;
+  }
+}
+
+.monument-hero {
+  max-width: 42rem;
+}
+
+.monument-slab {
+  border-top: 1px solid rgb(var(--bronze-rgb) / 0.28);
+  padding-top: 2.5rem;
+}
+
+.monument-quote {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 4.6vw, 2.65rem);
+  line-height: 1.2;
+  text-wrap: pretty;
+}
+
+.monument-meta {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: var(--mist);
+}
+
+.victor-race {
+  border: 1px solid rgb(var(--bronze-rgb) / 0.28);
+  background: rgb(var(--ink-rgb) / 0.42);
+  padding: 1.25rem 1.15rem;
+}
+
+.victor-race-lead {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3.2vw, 1.85rem);
+  line-height: 1.25;
+}
+
+.ceremony-stage {
+  text-align: center;
+}
+
+.message-number {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--bronze);
+  transition: color 160ms var(--ease-monument);
+}
+
+.message-number:hover {
+  color: var(--paper);
+}
+
+.wall-enter {
+  margin: 0.25rem auto 0.75rem;
+  max-width: 72rem;
+  padding: 0 1rem;
+  font-family: var(--font-monument), var(--font-display), ui-serif, Georgia, serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.46em;
+  color: var(--bronze);
+}
+
+@media (min-width: 640px) {
+  .wall-enter {
+    padding: 0 1.5rem;
+  }
+}
+
+.wordmark {
+  font-family: var(--font-monument), var(--font-display), ui-serif, Georgia, serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--paper);
+}
+
+@media (min-width: 640px) {
+  .wordmark {
+    font-size: 1.05rem;
+    letter-spacing: 0.28em;
+  }
+}
+
+[data-theme="daylight"] .monument-wall {
+  color: var(--paper);
+}
+
+.message-text {
+  hanging-punctuation: first last;
+}
+
+.message-text-card {
+  font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+  line-height: 1.28;
+}
+
+.message-text-dense {
+  font-size: clamp(1.08rem, 1.9vw, 1.3rem);
+  line-height: 1.38;
+}
+
+.message-text-featured {
+  font-size: clamp(1.45rem, 3.2vw, 2.15rem);
+  line-height: 1.22;
+}
+
+.message-exhibit {
+  margin-top: 2rem;
+}
+
+.message-exhibit-brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.message-exhibit-wordmark {
+  font-family: var(--font-monument), var(--font-display), ui-serif, Georgia, serif;
+  font-size: clamp(0.95rem, 2vw, 1.2rem);
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  color: var(--paper);
+}
+
+.message-exhibit-number {
+  margin-top: 1.75rem;
+  font-family: var(--font-mono);
+  font-size: clamp(0.78rem, 1.8vw, 0.95rem);
+  letter-spacing: 0.16em;
+  color: var(--bronze);
+}
+
+.message-exhibit-text {
+  margin-top: 1.35rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 7vw, 4.8rem);
+  line-height: 1.05;
+  hanging-punctuation: first last;
+}
+
+.message-exhibit-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 1.75rem;
+  margin-top: 2rem;
+  padding-block: 1.15rem;
+  border-block: 1px solid var(--line);
+}
+
+.message-exhibit-meta .fire-mark {
+  min-height: 3rem;
+  font-size: 1.05rem;
+}
+
+.message-exhibit-tagline {
+  margin-top: 1.35rem;
+  font-family: var(--font-monument), var(--font-display), ui-serif, Georgia, serif;
+  font-size: clamp(0.72rem, 1.6vw, 0.85rem);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--bronze);
+}
+
+.certificate-sheet {
+  position: relative;
+  border: 1px solid rgb(var(--bronze-rgb) / 0.38);
+  background: rgb(var(--ink-rgb) / 0.55);
+}
+
+.certificate-corners {
+  pointer-events: none;
+  position: absolute;
+  inset: 0.7rem;
+  border: 1px solid rgb(var(--bronze-rgb) / 0.22);
+}
+
+.certificate-wordmark {
+  font-family: var(--font-monument), var(--font-display), ui-serif, Georgia, serif;
+  font-size: clamp(1.15rem, 3vw, 1.65rem);
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  color: var(--paper);
+}
+
+.certificate-quote {
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 5.8vw, 3.7rem);
+  line-height: 1.14;
+  color: var(--paper);
+  text-wrap: pretty;
+}
+
+.share-artifact {
+  overflow: hidden;
+  border: 1px solid rgb(var(--bronze-rgb) / 0.35);
+  background: rgb(var(--ink-rgb) / 0.55);
+}
+
+.share-artifact-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1200 / 630;
+  object-fit: cover;
+  background: var(--void);
+}
+
+.share-artifact-text {
+  margin: 0;
+  padding: 1.1rem 1.15rem 1.2rem;
+  border-top: 1px solid var(--line);
+}
+
+.certificate-colophon {
+  font-family: var(--font-monument), var(--font-display), ui-serif, Georgia, serif;
+  font-size: clamp(0.72rem, 1.6vw, 0.85rem);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--bronze);
+}
+
+.watch-page {
+  min-height: calc(100dvh - var(--header-offset));
+}
+
+.watch-deck {
+  --paper: #f5ebdc;
+  --paper-rgb: 245 235 220;
+  --mist: #eee2d0;
+  --ash: #d3c4b1;
+  --bronze: #ecd1a3;
+  --ember: #f2bf86;
+  --line: rgb(234 214 185 / 0.26);
+  --line-strong: rgb(234 214 185 / 0.48);
+  --watch-bed: #30261f;
+  --watch-wash: rgb(41 32 25 / 0.87);
+  --watch-control: #443429;
+  --watch-cut: #231912;
+  display: flex;
+  min-height: inherit;
+  flex-direction: column;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  padding-bottom: calc(2rem + env(safe-area-inset-bottom));
+  color: var(--paper);
+  background-color: var(--watch-bed);
+  background-image:
+    linear-gradient(var(--watch-wash), var(--watch-wash)),
+    var(--stone-face-image-1);
+  background-size: 100% 100%, 1200px;
+  box-shadow: inset 0 2px 6px -4px rgb(255 246 222 / 0.42);
+}
+
+[data-theme="moonlight"] .watch-deck {
+  --paper: #edf2f4;
+  --paper-rgb: 237 242 244;
+  --mist: #e5edf0;
+  --ash: #bac8d0;
+  --bronze: #cbd9e7;
+  --ember: #ecc4aa;
+  --line: rgb(197 219 236 / 0.26);
+  --line-strong: rgb(197 219 236 / 0.48);
+  --watch-bed: #22292f;
+  --watch-wash: rgb(26 33 39 / 0.87);
+  --watch-control: #303c45;
+  --watch-cut: #13191e;
+}
+
+.watch-page-stream,
+.watch-deck[data-stream="on"] {
+  min-height: 100dvh;
+}
+
+.watch-deck[data-stream="on"] {
+  background: #08080a;
+  box-shadow: none;
+}
+
+.watch-chrome {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+}
+
+.watch-wordmark {
+  font-family: var(--font-monument), var(--font-display), ui-serif, Georgia, serif;
+  font-size: clamp(0.85rem, 1.6vw, 1.1rem);
+  letter-spacing: 0.22em;
+  color: var(--paper);
+}
+
+.watch-kicker {
+  margin-top: 0.35rem;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+
+.watch-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: 1.25rem;
+}
+
+.watch-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.watch-mode {
+  min-height: 44px;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--watch-control);
+  color: var(--paper);
+  font-size: 0.85rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.watch-mode[aria-selected="true"] {
+  border-color: var(--bronze);
+  background: var(--watch-cut);
+  box-shadow: inset 0 -2px 0 var(--bronze);
+}
+
+.watch-mode:hover,
+.watch-stream-link:hover:not(:disabled) {
+  border-color: var(--bronze);
+}
+
+.watch-mode:focus-visible,
+.watch-stream-link:focus-visible {
+  outline: 2px solid var(--bronze);
+  outline-offset: 3px;
+}
+
+.watch-cycle {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--paper);
+}
+
+.watch-cycle input {
+  accent-color: var(--bronze);
+}
+
+.watch-stream-link {
+  margin-left: auto;
+  border-radius: 2px;
+  background: var(--watch-control);
+}
+
+.watch-stream-link:hover:not(:disabled) {
+  background: var(--watch-cut);
+}
+
+.watch-empty,
+.watch-focus {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 52rem;
+  margin: 2.5rem auto 0;
+  width: 100%;
+}
+
+.watch-number,
+.watch-rank {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  letter-spacing: 0.16em;
+  color: var(--bronze);
+}
+
+.watch-sentence {
+  margin-top: 1rem;
+  font-family: var(--font-display), ui-serif, Georgia, serif;
+  font-size: clamp(1.8rem, 5vw, 3.6rem);
+  line-height: 1.12;
+  color: var(--paper);
+}
+
+.watch-sentence.is-removed,
+.watch-line-text.is-removed {
+  color: var(--ash);
+  font-style: italic;
+}
+
+.watch-meta {
+  margin-top: 1rem;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.85rem;
+  color: var(--ash);
+}
+
+.watch-stack {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.85rem;
+  max-width: 58rem;
+  margin: 2rem auto 0;
+  width: 100%;
+  padding: 0;
+  list-style: none;
+}
+
+.watch-line {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  grid-template-areas: "number sentence reactions";
+  align-items: baseline;
+  gap: 0.45rem 1rem;
+  padding: 0.8rem 0;
+  border-block-end: 1px solid var(--line);
+  opacity: 1;
+}
+
+.watch-deck[data-mode="top"] .watch-line {
+  grid-template-columns: max-content max-content minmax(0, 1fr) max-content;
+  grid-template-areas: "rank number sentence reactions";
+}
+
+.watch-line .watch-rank { grid-area: rank; }
+.watch-line .watch-number { grid-area: number; }
+.watch-line .watch-line-text { grid-area: sentence; }
+.watch-line .watch-meta {
+  grid-area: reactions;
+  justify-self: end;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.watch-line[data-focus="off"] {
+  opacity: 0.48;
+}
+
+.watch-deck[data-mode="auto"] .watch-line,
+.watch-deck[data-mode="top"] .watch-line {
+  opacity: 1;
+}
+
+.watch-line-text {
+  margin: 0;
+  font-family: var(--font-display), ui-serif, Georgia, serif;
+  font-size: clamp(1.15rem, 2.4vw, 1.7rem);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  color: var(--paper);
+}
+
+@media (max-width: 639px) {
+  .watch-modes {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .watch-mode { padding-inline: 0.25rem; }
+
+  .watch-line {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    grid-template-areas: "number reactions" "sentence sentence";
+  }
+
+  .watch-deck[data-mode="top"] .watch-line {
+    grid-template-columns: max-content minmax(0, 1fr) max-content;
+    grid-template-areas: "rank number reactions" "sentence sentence sentence";
+  }
+}
+
+.watch-fade {
+  animation: watch-fade 280ms ease-out;
+}
+
+@keyframes watch-fade {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.random-mode-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: auto;
+  background: var(--void);
+}
+
+.random-mode {
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+  padding: 1.25rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom));
+}
+
+.random-mode[data-variant="page"] {
+  min-height: calc(100dvh - var(--header-offset));
+}
+
+.random-mode-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.random-capsule {
+  display: flex;
+  width: 100%;
+  max-width: 42rem;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  margin-inline: auto;
+  margin-top: 2rem;
+  animation: capsule-open 480ms var(--ease-monument);
+}
+
+.random-capsule-wait {
+  color: var(--ash);
+}
+
+.random-mode-actions {
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  padding-top: 1.5rem;
+  background: linear-gradient(to top, var(--void) 72%, transparent);
+}
+
+@keyframes capsule-open {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+[data-mode="archive"] {
+  --glow-a: 0.07;
+  --glow-b: 0.045;
+  --glow-c: 0.04;
+}
+
+.archive-hall {
+  min-height: 100%;
+}
+
+.archive-index .permanence-title {
+  max-width: 22ch;
+}
+
+.edition-plaque {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgb(var(--bronze-rgb) / 0.22);
+  background: rgb(var(--ink-rgb) / 0.28);
+  box-shadow: none;
+  padding: 2.4rem 1.6rem 2.1rem;
+  transition: border-color 280ms var(--ease-monument);
+}
+
+.edition-plaque:hover {
+  border-color: rgb(var(--bronze-rgb) / 0.42);
+}
+
+.edition-mark {
+  font-family: var(--font-monument), var(--font-display), ui-serif, Georgia, serif;
+  font-size: clamp(1.05rem, 2.4vw, 1.35rem);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--bronze);
+}
+
+.edition-month {
+  margin-top: 1.1rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 5vw, 3.4rem);
+  line-height: 1.05;
+  color: var(--paper);
+}
+
+.edition-count,
+.edition-fire {
+  margin-top: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  color: var(--mist);
+}
+
+.edition-fire {
+  margin-top: 0.35rem;
+}
+
+.edition-state {
+  margin-top: 1.35rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+
+.archive-exhibit {
+  border: 1px solid var(--line);
+  background: rgb(var(--ink-rgb) / 0.35);
+  box-shadow: none;
+}
+
+.archive-hall .inscribe:hover,
+[data-mode="archive"] .inscribe:hover {
+  border-color: var(--line);
+}
+
+.archive-hall .animate-message-in,
+.archive-hall .animate-ember,
+[data-mode="archive"] .animate-message-in,
+[data-mode="archive"] .animate-ember,
+[data-mode="archive"] .live-dot,
+[data-mode="archive"] .random-capsule {
+  animation: none;
+}
+
+@media (min-width: 768px) {
+  .hero-clock {
+    margin-top: 1.75rem;
+  }
+
+  .section-monument {
+    padding-block: 6rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .permanence-title {
+    font-size: clamp(2.4rem, 5vw, 4.6rem);
+  }
+}
+
+@media (min-width: 1440px) {
+  .monument-wall {
+    font-size: clamp(3.6rem, 13vw, 12rem);
+  }
+
+  .countdown-digit {
+    font-size: clamp(2.75rem, 8vw, 8rem);
+  }
+
+  .section-monument {
+    padding-block: 7rem;
+  }
+
+  .archive-hall,
+  [data-mode="archive"] main {
+    letter-spacing: 0.01em;
+  }
+}
+
+@media (min-width: 1920px) {
+  .hero-stage {
+    max-width: 80rem;
+  }
+}
+
+@media print {
+  .grain::before,
+  .atmosphere {
+    display: none;
+}
+
+body {
+    background: white !important;
+    color: black !important;
+  }
+
+  .certificate-page {
+    background: white !important;
+    padding: 0 !important;
+  }
+
+  .certificate-sheet {
+    min-height: auto;
+    border-color: #111 !important;
+    background: white !important;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  @page {
+    size: landscape;
+    margin: 12mm;
+  }
+}
+
+.admin-console {
+  display: flex;
+  min-height: 100dvh;
+  background: var(--void);
+}
+
+.admin-rail {
+  display: none;
+  width: 16.5rem;
+  flex-shrink: 0;
+  flex-direction: column;
+  border-right: 1px solid var(--line);
+  background: rgb(var(--ink-rgb) / 0.72);
+  padding: 1.75rem 1.25rem;
+}
+
+.admin-rail-brand {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.admin-rail-edition {
+  margin-top: 0.85rem;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  color: var(--bronze);
+}
+
+.admin-rail-phase {
+  margin-top: 0.4rem;
+  font-size: 0.82rem;
+  color: var(--mist);
+}
+
+.admin-rail-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-top: 1.25rem;
+}
+
+.admin-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2.5rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: 2px;
+  color: var(--mist);
+  font-size: 0.92rem;
+}
+
+.admin-nav-link:hover,
+.admin-nav-link[data-active="true"] {
+  background: rgb(var(--paper-rgb) / 0.06);
+  color: var(--paper);
+}
+
+.admin-nav-link[data-active="true"] {
+  box-shadow: inset 2px 0 0 var(--bronze);
+}
+
+.admin-nav-badge {
+  min-width: 1.4rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  background: rgb(var(--ember-rgb) / 0.2);
+  color: var(--flame);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.68rem;
+  text-align: center;
+}
+
+.admin-rail-foot {
+  margin-top: auto;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.admin-rail-email {
+  font-size: 0.78rem;
+  color: var(--ash);
+  word-break: break-all;
+}
+
+.admin-rail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+
+.admin-stage {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+}
+
+.admin-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--line);
+  padding: 0.75rem 1rem;
+  background: rgb(var(--ink-rgb) / 0.55);
+}
+
+.admin-top-nav {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  gap: 0.15rem;
+  overflow-x: auto;
+}
+
+.admin-top-link {
+  flex-shrink: 0;
+  padding: 0.45rem 0.7rem;
+  color: var(--ash);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.admin-top-link[data-active="true"],
+.admin-top-link:hover {
+  color: var(--paper);
+}
+
+.admin-main {
+  flex: 1;
+  width: 100%;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.admin-stack {
+  display: flex;
+  width: 100%;
+  max-width: none;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.admin-wall-form {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.admin-wall-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.admin-page-head {
+  padding-bottom: 0.25rem;
+}
+
+.admin-page-title {
+  margin-top: 0.7rem;
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  line-height: 1.1;
+  color: var(--paper);
+}
+
+.admin-page-lede,
+.admin-copy {
+  margin-top: 0.7rem;
+  max-width: 36rem;
+  color: var(--mist);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.admin-alert {
+  padding: 0.75rem 0.9rem;
+  border: 1px solid rgb(var(--ember-rgb) / 0.35);
+  background: rgb(var(--ember-rgb) / 0.08);
+  color: var(--blood);
+  font-size: 0.9rem;
+}
+
+.admin-hero-card,
+.admin-panel,
+.admin-queue,
+.admin-item {
+  border: 1px solid var(--line);
+  background: rgb(var(--raised-rgb) / 0.35);
+  padding: 1.25rem 1.2rem;
+}
+
+.admin-hero-title {
+  margin-top: 0.55rem;
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  color: var(--paper);
+}
+
+.admin-hero-meta,
+.admin-item-meta,
+.admin-footnote,
+.admin-queue-hint,
+.admin-empty {
+  margin-top: 0.45rem;
+  color: var(--ash);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+
+.admin-stat-row,
+.admin-queue-grid,
+.admin-edition-grid,
+.admin-dl {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.1rem;
+}
+
+.admin-stat-row {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.admin-stat,
+.admin-queue {
+  border: 1px solid var(--line);
+  background: rgb(var(--void-rgb) / 0.35);
+  padding: 1rem;
+}
+
+.admin-stat-value,
+.admin-queue-value {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: 1.7rem;
+  color: var(--paper);
+}
+
+.admin-queue:hover {
+  border-color: var(--line-strong);
+}
+
+.admin-link-row,
+.admin-item-actions,
+.admin-inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+
+.admin-chip {
+  min-height: 2.4rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--line);
+  color: var(--paper);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.admin-chip:hover {
+  border-color: var(--line-strong);
+}
+
+.admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-top: 0.9rem;
+}
+
+.admin-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--line);
+  padding: 0.55rem 0;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.82rem;
+}
+
+.admin-row dt {
+  color: var(--ash);
+}
+
+.admin-row dd {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--paper);
+  text-align: right;
+}
+
+@media (min-width: 960px) {
+  .admin-rail {
+    display: flex;
+  }
+
+  .admin-top-nav {
+    display: none;
+  }
+
+  .admin-main {
+    padding: 2.25rem 2.5rem 4rem;
+  }
+
+  .admin-queue-grid,
+  .admin-edition-grid,
+  .admin-dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .admin-main {
+    padding: 2.5rem 3.25rem 4.5rem;
+  }
+
+  .admin-wall-form {
+    grid-template-columns: minmax(0, 1.15fr) minmax(20rem, 0.85fr);
+    column-gap: 2.75rem;
+    align-items: start;
+  }
+
+  .admin-wall-actions,
+  .admin-wall-disclose {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ===================================================================
+   SUNSTONE HERO
+   The newest Victor is the first thing anyone sees: one sentence, carved
+   into a sunlit tablet, forever. Today's Wall sits beneath it with the
+   clock, the sentence leading right now, and the $1 action.
+   =================================================================== */
+
+.sun-hero {
+  position: relative;
+  margin: 0 auto;
+  display: grid;
+  width: 100%;
+  max-width: 72rem;
+  gap: clamp(1.5rem, 4vw, 2.75rem);
+  padding: clamp(1.75rem, 4.5vw, 3.25rem) 1rem clamp(3rem, 7vw, 5rem);
+}
+
+@media (min-width: 640px) {
+  .sun-hero {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+.sun-hero-head {
+  text-align: center;
+}
+
+.sun-hero-motto {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+
+.sun-hero-title.monument-title {
+  margin-top: 0.5rem;
+  line-height: 0.95;
+}
+
+.sun-hero-title .monument-the,
+.sun-hero-title .monument-wall {
+  font-family: var(--font-display);
+  color: var(--paper);
+  text-shadow: none;
+  letter-spacing: 0.02em;
+  font-variation-settings: "SOFT" 50, "opsz" 144;
+}
+
+.sun-hero-title .monument-the {
+  font-size: clamp(0.95rem, 2.4vw, 1.25rem);
+  font-weight: 600;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+  color: var(--ash);
+}
+
+.sun-hero-title .monument-wall {
+  margin-top: 0.05em;
+  font-size: clamp(2.75rem, 8.5vw, 5.25rem);
+  font-weight: 600;
+}
+
+.sun-hero-title[data-custom="true"] .monument-wall {
+  font-size: clamp(2.4rem, 7vw, 4.75rem);
+}
+
+.sun-hero-pitch {
+  margin: 1rem auto 0;
+  max-width: 36rem;
+  font-size: clamp(1.02rem, 2vw, 1.18rem);
+  line-height: 1.6;
+  color: var(--mist);
+  text-wrap: balance;
+}
+
+/* ——— The Victor tablet ——— */
+
+.victor-tablet {
+  position: relative;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 58rem;
+  overflow: hidden;
+  border: 1px solid rgb(var(--bronze-rgb) / 0.28);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.75rem, 5vw, 3.5rem) clamp(1.25rem, 5vw, 4rem) clamp(1.5rem, 4vw, 2.5rem);
+  text-align: center;
+  background:
+    radial-gradient(ellipse 90% 70% at 50% 0%, rgb(var(--bronze-rgb) / 0.12), transparent 70%),
+    linear-gradient(180deg, var(--stone), var(--raised));
+  box-shadow:
+    inset 0 1px 0 var(--carve-light),
+    inset 0 -2px 0 rgb(var(--paper-rgb) / 0.05),
+    var(--shadow-lift);
+}
+
+/* a quiet stone grain, so the tablet reads as material, not a card */
+.victor-tablet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
+}
+
+[data-theme="moonlight"] .victor-tablet::before {
+  mix-blend-mode: screen;
+  opacity: 0.04;
+}
+
+.victor-laurel {
+  display: block;
+  margin: 0 auto;
+  width: clamp(3.75rem, 8vw, 5rem);
+  height: auto;
+  color: var(--bronze);
+}
+
+.victor-kicker {
+  margin-top: 0.75rem;
+  color: var(--bronze);
+}
+
+.victor-words {
+  position: relative;
+  margin: 1rem auto 0;
+  max-width: 24ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4.6vw, 3.4rem);
+  font-weight: 480;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  color: var(--paper);
+  text-wrap: balance;
+  font-variation-settings: "SOFT" 70, "opsz" 120;
+  /* carved: a lit lower lip under every stroke */
+  text-shadow: 0 1px 0 var(--carve-light);
+}
+
+.victor-tablet.is-blank .victor-words {
+  color: var(--ash);
+  font-style: italic;
+}
+
+.victor-caption {
+  position: relative;
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem 0.6rem;
+  font-size: 0.9rem;
+  color: var(--ash);
+}
+
+.victor-link {
+  font-weight: 600;
+  color: var(--ember);
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--ember-rgb) / 0.35);
+  text-underline-offset: 0.22em;
+}
+
+.victor-link:hover {
+  text-decoration-color: currentColor;
+}
+
+.victor-tablet.is-carving .victor-words {
+  animation: victor-carve 1.6s var(--ease-monument) both;
+}
+
+@keyframes victor-carve {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    letter-spacing: 0.04em;
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    letter-spacing: -0.01em;
+  }
+}
+
+/* ——— Today's Wall ——— */
+
+.sun-today {
+  margin: 0 auto;
+  display: grid;
+  width: 100%;
+  max-width: 46rem;
+  justify-items: center;
+  gap: 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.5rem, 4vw, 2.25rem) clamp(1rem, 4vw, 2.25rem);
+  text-align: center;
+  background: rgb(var(--stone-rgb) / 0.75);
+  box-shadow: var(--shadow-soft);
+}
+
+.sun-today .hero-live {
+  letter-spacing: 0.12em;
+  font-size: 0.8rem;
+}
+
+.sun-today .hero-clock {
+  margin-top: 0;
+}
+
+.sun-today .countdown-digit {
+  font-size: clamp(2.4rem, 9vw, 4.25rem);
+  letter-spacing: -0.03em;
+}
+
+.sun-today .countdown-cell {
+  min-width: 4rem;
+  border-bottom: 0;
+}
+
+@media (min-width: 640px) {
+  .sun-today .countdown-cell {
+    min-width: 5.25rem;
+  }
+}
+
+.sun-today .countdown-colon {
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  color: rgb(var(--ember-rgb) / 0.45);
+}
+
+.sun-today .hero-witness {
+  margin: 0;
+  width: 100%;
+  max-width: 34rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgb(var(--ember-rgb) / 0.2);
+  padding: 1rem 1.25rem;
+  background: rgb(var(--ember-rgb) / 0.05);
+}
+
+.sun-today .hero-witness figcaption {
+  color: var(--ember);
+}
+
+.sun-today .hero-witness blockquote {
+  margin-top: 0.45rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.6vw, 1.35rem);
+  line-height: 1.35;
+  color: var(--paper);
+  text-wrap: balance;
+}
+
+.hero-witness-meta {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--ash);
+}
+
+.today-totals {
+  display: grid;
+  width: 100%;
+  max-width: 30rem;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+
+.today-totals div + div {
+  border-left: 1px solid var(--line);
+}
+
+.today-totals dt {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ash);
+}
+
+.today-totals dd {
+  margin-top: 0.2rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 560;
+  color: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+
+.sun-today .hero-actions {
+  margin-top: 0.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.sun-today .hero-trust {
+  margin-top: 0;
+  font-size: 0.85rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ash);
+}
+
+.sun-today .hero-activity,
+.sun-today .hero-urgency-copy {
+  margin-top: 0;
+  color: var(--mist);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .victor-tablet.is-carving .victor-words {
+    animation: none;
+  }
+}
+
+/* ===================================================================
+   ENGRAVED WALL (src/components/engraved-wall.tsx)
+   One sentence per stone, cut into the block: dark strokes with a lit lower
+   lip by day; moonlit strokes with a shadowed top edge by night.
+   Sizes are in viewBox units, so they scale with the wall.
+   =================================================================== */
+
+.engraved-wall {
+  position: relative;
+  width: 100%;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lift);
+}
+
+.engraved-wall-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+}
+
+.engraved-wall-svg.is-narrow {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .engraved-wall-svg.is-wide {
+    display: none;
+  }
+
+  .engraved-wall-svg.is-narrow {
+    display: block;
+  }
+}
+
+/* Blueprint: the sentence centred and bold, the author small in the
+   bottom-right corner, the number and 🔥 quietly on the left. */
+.engraved-cell {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  text-align: center;
+}
+
+.engraved-cell .engraved-text {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+}
+
+.engraved-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+.engraved-foot .engraved-meta {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.engraved-foot .engraved-author {
+  flex-shrink: 0;
+}
+
+.engraved-author {
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-style: italic;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--engrave-ink);
+  text-shadow: 0 1px 0 var(--engrave-lip);
+}
+
+.engraved-author.is-anonymous {
+  opacity: 0.6;
+}
+
+.engraved-cell.is-gilded .engraved-author {
+  color: var(--engrave-gild);
+}
+
+/* The most-answered sentence on the wall wears the light itself:
+   gold sunlight by day, a white-blue moonlight glow by night. */
+.engraved-wall .engraved-cell.is-crowned .engraved-text {
+  color: var(--crown-ink);
+  text-shadow:
+    0 1.5px 0 var(--engrave-lip),
+    0 -1px 0 var(--engrave-cut),
+    0 0 10px var(--crown-glow),
+    0 0 26px var(--crown-glow),
+    0 0 48px var(--crown-halo);
+}
+
+.engraved-wall .engraved-cell.is-crowned .engraved-author,
+.engraved-wall .engraved-cell.is-crowned .engraved-meta {
+  color: var(--crown-ink);
+}
+
+@keyframes crown-breathe {
+  50% {
+    filter: brightness(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .engraved-cell.is-crowned .engraved-text {
+    animation: none;
+  }
+}
+
+.engraved-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--engrave-size, 21px);
+  line-height: var(--engrave-line, 28px);
+  /* the crowd's answer (🔥 and views, --acclaim 0..1) cuts the letters heavier
+     and lets more light into them; the faintest stays readable (AA) */
+  font-weight: calc(400 + var(--acclaim, 0.5) * 360);
+  letter-spacing: 0.005em;
+  color: rgb(from var(--engrave-ink) r g b / calc(0.8 + var(--acclaim, 0.5) * 0.2));
+  font-variation-settings: "SOFT" 30, "opsz" 36;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  text-shadow:
+    0 1.5px 0 var(--engrave-lip),
+    0 -1px 0 var(--engrave-cut),
+    0 -1px 1.5px var(--engrave-cut),
+    0 0 calc(var(--acclaim, 0) * 16px) rgb(from var(--stone-glow) r g b / calc(var(--acclaim, 0) * 0.45));
+}
+
+.engraved-meta {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--engrave-ink);
+  opacity: 0.78;
+  text-shadow: 0 1px 0 var(--engrave-lip);
+}
+
+.engraved-cell.is-gilded .engraved-text,
+.engraved-cell.is-gilded .engraved-meta {
+  color: var(--engrave-gild);
+}
+
+.engraved-wall .wall-light {
+  lighting-color: var(--wall-light-color);
+}
+
+.engraved-edge {
+  fill: none;
+  stroke: var(--wall-edge-dark);
+  stroke-width: 0.75;
+  stroke-linejoin: round;
+  opacity: 0.3;
+  transition: stroke 200ms var(--ease-monument), opacity 200ms var(--ease-monument);
+}
+
+.stone-face-moon {
+  display: none;
+}
+
+/* hairline cracks over the engraving: a gap in the stone's own colour
+   (which breaks the letters it crosses) with a dark core */
+.stone-crack {
+  pointer-events: none;
+}
+
+.stone-crack-gap {
+  fill: none;
+  stroke: var(--crack-gap);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.stone-crack-core {
+  fill: none;
+  stroke: var(--crack-core);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[data-theme="moonlight"] .stone-face-sun {
+  display: none;
+}
+
+[data-theme="moonlight"] .stone-face-moon {
+  display: inline;
+}
+
+/* the sun or the moon on the stone under the pointer */
+.stone-glow {
+  mix-blend-mode: var(--stone-glow-blend);
+  pointer-events: none;
+  animation: stone-glow-in 260ms var(--ease-monument) both;
+}
+
+@keyframes stone-glow-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.engraved-block {
+  cursor: default;
+}
+
+a.engraved-block {
+  cursor: pointer;
+}
+
+.engraved-block.is-lit .engraved-edge {
+  stroke: var(--stone-glow);
+  stroke-width: 2;
+  opacity: 0.9;
+}
+
+.engraved-block.is-lit .engraved-text {
+  text-shadow:
+    0 1.5px 0 var(--engrave-lip),
+    0 -1px 0 var(--engrave-cut),
+    0 0 18px rgb(from var(--stone-glow) r g b / 0.55);
+}
+
+.engraved-wall-svg .stone {
+  transition: filter 220ms var(--ease-monument);
+}
+
+a.engraved-block:focus-visible {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stone-glow {
+    animation: none;
+  }
+}
+
+/* ——— The Monument page: an engraved wall of Victors ——— */
+
+.victors-page {
+  margin: 0 auto;
+  display: grid;
+  width: 100%;
+  max-width: 72rem;
+  gap: clamp(1.5rem, 4vw, 2.5rem);
+  padding: clamp(2rem, 5vw, 3.5rem) 1rem clamp(3rem, 7vw, 5rem);
+}
+
+@media (min-width: 640px) {
+  .victors-page {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+.victors-page-head {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  text-align: center;
+}
+
+.victors-page-head .lede {
+  max-width: 34rem;
+}
+
+.victors-page-empty {
+  text-align: center;
+  color: var(--mist);
+}
+
+.hero-witness-author {
+  margin-top: 0.35rem;
+  text-align: right;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--mist);
+}
+
+/* the signature under a sentence: small, italic, in the corner */
+.message-author,
+.message-exhibit-author {
+  margin-top: 0.6rem;
+  text-align: right;
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--mist);
+}
+
+.message-author {
+  font-size: 0.9rem;
+}
+
+.message-exhibit-author {
+  margin-top: 1rem;
+  font-size: 1.15rem;
+}
+
+/* ===================================================================
+   STONE NAV: the header is the top course of the wall. A thin strip of
+   mortar holds one stone per destination; labels are engraved; the page
+   you are on is lit by the sun or the moon.
+   =================================================================== */
+
+.site-header {
+  border-bottom: 0;
+  background: var(--wall-joint);
+  backdrop-filter: none;
+  padding: 3px;
+  box-shadow: 0 8px 22px -14px rgb(0 0 0 / 0.55);
+}
+
+.site-header .site-header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  max-width: none;
+  min-height: 0;
+  padding: 0;
+}
+
+.site-header .site-nav {
+  display: flex;
+  flex: 1 1 0;
+  gap: 3px;
+  min-width: 0;
+  overflow: visible;
+}
+
+.site-header .wordmark,
+.site-header .nav-link,
+.site-header .site-header-theme {
+  position: relative;
+  display: flex;
+  min-height: 3.1rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  padding: 0 1rem;
+  background-color: var(--wall-stone-a);
+  background-image: var(--stone-face-image);
+  background-size: 640px;
+  box-shadow:
+    inset 0 1px 0 var(--wall-edge-light),
+    inset 1px 0 0 rgb(from var(--wall-edge-light) r g b / 0.5),
+    inset 0 -2px 3px var(--wall-edge-dark),
+    inset -1px 0 2px rgb(from var(--wall-edge-dark) r g b / 0.6);
+  color: var(--engrave-ink);
+  text-shadow:
+    0 1px 0 var(--engrave-lip),
+    0 -1px 0 var(--engrave-cut);
+  transition: background-color 200ms var(--ease-monument), color 200ms var(--ease-monument);
+}
+
+.site-header .wordmark {
+  flex: 0 0 auto;
+  padding: 0 1.6rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  background-position: 120px 40px;
+  text-shadow: none;
+}
+
+.site-header .wordmark-inscription {
+  filter: url(#engrave-inset-4);
+  text-shadow:
+    0 -0.6px 0 var(--engrave-cut),
+    0 0.8px 0 var(--engrave-lip);
+}
+
+.site-header .nav-link {
+  flex: 1 1 auto;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.site-header .nav-link:nth-child(1) { background-position: 40px 180px; flex-grow: 1.3; }
+.site-header .nav-link:nth-child(2) { background-position: 310px 60px; }
+.site-header .nav-link:nth-child(3) { background-position: 520px 260px; flex-grow: 0.9; }
+.site-header .nav-link:nth-child(4) { background-position: 90px 420px; flex-grow: 1.1; }
+.site-header .nav-link:nth-child(5) { background-position: 410px 330px; flex-grow: 1.2; }
+.site-header .nav-link:nth-child(6) { background-position: 230px 500px; flex-grow: 0.9; }
+
+.site-header .nav-link::after {
+  content: none;
+}
+
+.site-header .nav-link:hover {
+  color: var(--engrave-ink);
+}
+
+.site-header .nav-link[data-active="true"] {
+  color: var(--engrave-gild);
+  background-image:
+    radial-gradient(ellipse at 50% 45%, rgb(from var(--stone-glow) r g b / 0.5), transparent 75%),
+    var(--stone-face-image);
+  text-shadow:
+    0 1px 0 var(--engrave-lip),
+    0 0 12px rgb(from var(--stone-glow) r g b / 0.6);
+}
+
+.site-header .site-header-theme {
+  flex: 0 0 auto;
+  padding: 0;
+  background-position: 600px 120px;
+}
+
+.site-header .theme-switch {
+  display: flex;
+  flex: 1;
+  align-self: stretch;
+}
+
+.site-header .theme-switch-button {
+  flex: 1;
+  min-width: 3.55rem;
+  cursor: pointer;
+  color: var(--engrave-ink);
+  filter: none;
+}
+
+.site-header .theme-switch-button svg {
+  filter: url(#engrave-inset-4) drop-shadow(0 0.65px 0 var(--engrave-lip));
+}
+
+.site-header :is(.wordmark, .theme-switch-button):focus-visible {
+  outline: 2px solid var(--ember);
+  outline-offset: -4px;
+}
+
+@media (max-width: 639px) {
+  .site-header .site-header-inner {
+    display: flex;
+  }
+
+  .site-header .wordmark {
+    flex: 1 1 auto;
+    order: 1;
+    justify-content: flex-start;
+    font-size: 0.95rem;
+  }
+
+  .site-header .site-header-theme {
+    order: 2;
+  }
+
+  .site-header .site-nav {
+    order: 3;
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+  }
+
+  .site-header .nav-link {
+    min-height: 2.6rem;
+    padding: 0 0.6rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+  }
+}
+
+/* The open stone on the home wall: "Your sentence here — $1". */
+.engraved-block.is-invite {
+  cursor: pointer;
+}
+
+.engraved-wall-svg .engraved-cell.is-invite .engraved-text {
+  color: var(--ember);
+  font-style: italic;
+  text-shadow:
+    0 1px 0 var(--engrave-lip),
+    0 0 18px rgb(from var(--ember) r g b / 0.35);
+}
+
+.engraved-wall-svg .engraved-cell.is-invite .engraved-meta,
+.engraved-wall-svg .engraved-cell.is-invite .engraved-author {
+  color: var(--ember);
+  opacity: 1;
+}
+
+.engraved-block.is-invite:focus-visible {
+  outline: none;
+}
+
+.engraved-block.is-invite:focus-visible .engraved-edge {
+  stroke: var(--ember);
+  stroke-width: 3;
+  opacity: 1;
+}
+
+/* ===================================================================
+   HOME WALL: the whole first page is the wall. Drag to wander, scroll or
+   pinch to zoom (src/lib/wall/viewport.ts keeps it within limits).
+   =================================================================== */
+
+/* takes exactly the height left under the header (the shell is a full-height column) */
+.home-wall {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  min-height: 0;
+  height: 100%;
+}
+
+.home-wall-viewport {
+  position: relative;
+  isolation: isolate;
+  flex: 1 1 auto;
+  overflow: hidden;
+  background: var(--wall-joint);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Cast light stays fixed while the stones move through it. */
+.home-wall-viewport::before,
+.home-wall-viewport::after,
+.home-wall-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.home-wall-viewport::before {
+  content: "";
+  z-index: 1;
+  background: rgb(37 24 13 / 0.22);
+}
+
+.home-wall-light {
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  color: #ffe3a7;
+  mix-blend-mode: screen;
+  opacity: 0.78;
+}
+
+[data-theme="moonlight"] .home-wall-viewport::before {
+  background: rgb(0 0 0 / 0.14);
+}
+
+[data-theme="moonlight"] .home-wall-light {
+  color: #b6cef9;
+  opacity: 0.48;
+}
+
+.home-wall-viewport::after {
+  --rim: rgb(255 218 162 / 0.49);
+  --rim-soft: rgb(255 218 162 / 0.12);
+  --side-depth: clamp(1.75rem, 8vw, 8rem);
+  --end-depth: clamp(1.5rem, 9dvh, 6rem);
+  content: "";
+  z-index: 3;
+  background:
+    linear-gradient(to right, var(--rim), var(--rim-soft) 46%, transparent) left / var(--side-depth) 100% no-repeat,
+    linear-gradient(to left, var(--rim), var(--rim-soft) 46%, transparent) right / var(--side-depth) 100% no-repeat,
+    linear-gradient(to bottom, var(--rim), var(--rim-soft) 46%, transparent) top / 100% var(--end-depth) no-repeat,
+    linear-gradient(to top, var(--rim), var(--rim-soft) 46%, transparent) bottom / 100% var(--end-depth) no-repeat;
+}
+
+[data-theme="moonlight"] .home-wall-viewport::after {
+  --rim: rgb(0 0 0 / 0.93);
+  --rim-soft: rgb(0 0 0 / 0.26);
+}
+
+@media (forced-colors: active) {
+  .home-wall-light,
+  .home-wall-viewport::before,
+  .home-wall-viewport::after {
+    display: none;
+  }
+}
+
+.home-wall-viewport:active {
+  cursor: grabbing;
+}
+
+.home-wall-viewport:focus-visible {
+  outline: 2px solid var(--ember);
+  outline-offset: -2px;
+}
+
+.home-wall-viewport[data-dragging] {
+  outline: none;
+}
+
+.home-wall-viewport .engraved-wall-svg,
+.home-wall-viewport .engraved-cell {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.home-wall-viewport[data-dragging] .engraved-block:focus-visible .engraved-edge {
+  stroke-width: 0;
+}
+
+.stone-context-menu {
+  position: fixed;
+  z-index: 70;
+  min-width: 11rem;
+  max-width: calc(100vw - 1rem);
+  max-height: calc(100dvh - 1rem);
+  overflow: auto;
+  padding: 0.3rem;
+  border: 1px solid var(--button-edge-shadow);
+  border-radius: 0.25rem;
+  color: var(--footer-ink);
+  background: linear-gradient(var(--footer-wash), var(--footer-wash)), var(--stone-face-image-1) center / 600px;
+  background-color: var(--footer-bed);
+  box-shadow: inset 0 1px 0 var(--button-edge-light), 0 8px 22px rgb(0 0 0 / 0.44);
+}
+
+.stone-context-menu button {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 0.15rem;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.stone-context-menu button:is(:hover, :focus-visible) {
+  outline: none;
+  border-color: var(--button-edge-light);
+  background-color: rgb(from var(--footer-ink) r g b / 0.10);
+}
+
+.reading-scroll {
+  position: relative;
+  height: 100dvh;
+  overflow: hidden auto;
+  scroll-padding-top: calc(var(--measured-nav-height, var(--nav-height)) + 0.5rem);
+}
+
+.reading-scroll.ps {
+  overflow: hidden auto !important;
+  scrollbar-width: none;
+}
+
+.reading-scroll > .ps__rail-y {
+  z-index: 45;
+}
+
+.reading-scroll > .ps__rail-y:is(:hover, :focus-within, .ps--clicking) {
+  background-color: rgb(from var(--footer-bed) r g b / 0.45);
+}
+
+.reading-scroll > .ps__rail-y .ps__thumb-y {
+  background-color: var(--button-focus);
+  box-shadow: inset 1px 0 0 var(--button-edge-light);
+}
+
+@media (forced-colors: active) {
+  .reading-scroll.ps { scrollbar-width: auto; }
+  .reading-scroll > .ps__rail-y { display: none; }
+  .stone-context-menu button:focus-visible { outline: 2px solid Highlight; }
+}
+
+.home-wall-plane {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.home-wall-plane .engraved-wall-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+}
+
+.home-wall-plane .engraved-wall-svg.is-narrow {
+  display: block;
+}
+
+.home-wall-zoom {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  border-radius: 6px;
+  padding: 3px;
+  background: var(--wall-joint);
+  box-shadow: var(--shadow-lift);
+}
+
+.home-wall-zoom button {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: 3px;
+  background-color: var(--wall-stone-a);
+  background-image: var(--stone-face-image);
+  background-size: 640px;
+  box-shadow:
+    inset 0 1px 0 var(--wall-edge-light),
+    inset 0 -2px 3px var(--wall-edge-dark);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--engrave-ink);
+  text-shadow: 0 1px 0 var(--engrave-lip);
+}
+
+.home-wall-zoom button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.home-wall-zoom button:not(:disabled):hover {
+  background-image:
+    radial-gradient(circle, rgb(from var(--stone-glow) r g b / 0.4), transparent 70%),
+    var(--stone-face-image);
+}
+
+/* ——— The theme switch, in stone: a strip of mortar holding three engraved
+   stones; the chosen one is lit by its own light (sun or moon). ——— */
+
+.theme-menu {
+  display: grid;
+  gap: 3px;
+  border: 0;
+  border-radius: 6px;
+  padding: 3px;
+  background: var(--wall-joint);
+  box-shadow: var(--shadow-lift);
+}
+
+.theme-option {
+  border-radius: 3px;
+  padding: 0.6rem 0.75rem;
+  background-color: var(--wall-stone-a);
+  background-image: var(--stone-face-image);
+  background-size: 640px;
+  box-shadow:
+    inset 0 1px 0 var(--wall-edge-light),
+    inset 0 -2px 3px var(--wall-edge-dark);
+  color: var(--engrave-ink);
+}
+
+.theme-option:nth-child(2) {
+  background-position: 220px 140px;
+}
+
+.theme-option:nth-child(3) {
+  background-position: 470px 300px;
+}
+
+.theme-option .text-paper,
+.theme-option .text-ash {
+  color: var(--engrave-ink);
+  text-shadow: 0 1px 0 var(--engrave-lip);
+}
+
+.theme-option .text-ash {
+  opacity: 0.78;
+}
+
+.theme-option:hover {
+  background-image:
+    radial-gradient(ellipse at 30% 50%, rgb(from var(--stone-glow) r g b / 0.28), transparent 72%),
+    var(--stone-face-image);
+  color: var(--engrave-ink);
+}
+
+.theme-option[data-active="true"] {
+  box-shadow:
+    inset 0 1px 0 var(--wall-edge-light),
+    inset 0 -2px 3px var(--wall-edge-dark);
+  background-image:
+    radial-gradient(ellipse at 30% 50%, rgb(from var(--stone-glow) r g b / 0.5), transparent 75%),
+    var(--stone-face-image);
+}
+
+.theme-option[data-active="true"] .text-paper {
+  color: var(--engrave-gild);
+}
+
+.theme-option-icon,
+.theme-switch-button {
+  color: var(--engrave-gild);
+  filter: drop-shadow(0 1px 0 var(--engrave-lip));
+}
+
+/* a stone found by search: outlined in fire, breathing */
+.engraved-block.is-found .engraved-edge {
+  stroke: var(--ember);
+  stroke-width: 4;
+  opacity: 1;
+  animation: found-breathe 1.6s ease-in-out infinite;
+}
+
+@keyframes found-breathe {
+  50% {
+    stroke-width: 7;
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .engraved-block.is-found .engraved-edge {
+    animation: none;
+  }
+}
+
+/* ——— Home wall: search, results, map (stone, like everything else) ——— */
+
+.home-wall-search {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 6;
+  width: min(22rem, calc(100% - 2rem));
+  border-radius: 6px;
+  padding: 3px;
+  background: var(--wall-joint);
+  box-shadow: var(--shadow-lift);
+}
+
+.home-wall-search-input {
+  width: 100%;
+  min-height: 2.75rem;
+  border: 0;
+  border-radius: 3px;
+  padding: 0 0.9rem;
+  background-color: var(--wall-stone-a);
+  background-image: var(--stone-face-image);
+  background-size: 640px;
+  box-shadow:
+    inset 0 2px 4px var(--wall-edge-dark),
+    inset 0 -1px 0 var(--wall-edge-light);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--engrave-ink);
+}
+
+.home-wall-search-input::placeholder {
+  color: var(--engrave-ink);
+  opacity: 0.6;
+}
+
+.home-wall-search-input:focus {
+  outline: 2px solid var(--ember);
+  outline-offset: 1px;
+}
+
+.home-wall-results {
+  display: grid;
+  max-height: min(60vh, 26rem);
+  gap: 3px;
+  margin-top: 3px;
+  overflow-y: auto;
+}
+
+.home-wall-result {
+  border-radius: 3px;
+  padding: 0.65rem 0.8rem;
+  background-color: var(--wall-stone-a);
+  background-image: var(--stone-face-image);
+  background-size: 640px;
+  background-position: 200px 90px;
+  box-shadow:
+    inset 0 1px 0 var(--wall-edge-light),
+    inset 0 -2px 3px var(--wall-edge-dark);
+  color: var(--engrave-ink);
+}
+
+.home-wall-result.is-pinned {
+  background-image:
+    radial-gradient(ellipse at 30% 40%, rgb(from var(--stone-glow) r g b / 0.4), transparent 75%),
+    var(--stone-face-image);
+}
+
+.home-wall-result.is-empty {
+  font-style: italic;
+  opacity: 0.8;
+}
+
+.home-wall-result-text {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 560;
+  line-height: 1.3;
+  text-shadow: 0 1px 0 var(--engrave-lip);
+}
+
+.home-wall-result-author {
+  margin-top: 0.2rem;
+  text-align: right;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-style: italic;
+  opacity: 0.8;
+}
+
+.home-wall-result-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  margin-top: 0.45rem;
+}
+
+.home-wall-result-actions button {
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid rgb(from var(--engrave-ink) r g b / 0.35);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--engrave-ink);
+  background: rgb(from var(--wall-stone-a) r g b / 0.6);
+}
+
+.home-wall-result-actions button.is-go {
+  border-color: var(--ember);
+  background: var(--ember);
+  color: var(--on-ember);
+}
+
+.home-wall-map {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 5;
+  border-radius: 6px;
+  padding: 3px;
+  background: var(--wall-joint);
+  box-shadow: var(--shadow-lift);
+}
+
+.home-wall-map svg {
+  display: block;
+  max-height: 40vh;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.map-joint {
+  fill: var(--wall-joint);
+}
+
+.map-stone {
+  fill: var(--wall-stone-a);
+  opacity: 0.95;
+}
+
+.map-stone.is-blank {
+  opacity: 0.55;
+}
+
+.map-stone.is-crown {
+  fill: var(--engrave-gild);
+}
+
+.map-view {
+  fill: rgb(from var(--stone-glow) r g b / 0.12);
+  stroke: var(--ember);
+  stroke-width: 1.2;
+}
+
+.map-pin circle {
+  fill: var(--ember);
+  stroke: var(--on-ember);
+  stroke-width: 1;
+  animation: found-breathe 1.6s ease-in-out infinite;
+}
+
+@media (max-width: 639px) {
+  .home-wall-map {
+    display: none;
+  }
+
+  .home-wall-search {
+    top: 0.6rem;
+    left: 0.6rem;
+    width: auto;
+  }
+}
+
+/* One textured face for the entire theme control. */
+.site-header .theme-switch-button,
+.site-header .theme-switch-button:hover {
+  border-radius: 3px;
+  background: transparent;
+}
+
+.site-header .site-header-theme:hover {
+  box-shadow:
+    inset 0 2px 6px -4px var(--wall-edge-light),
+    inset 0 -5px 9px -5px var(--wall-edge-dark);
+}
+
+/* search and map fold into small stone buttons until asked for */
+.home-wall-search:not(.is-open),
+.home-wall-map:not(.is-open) {
+  width: auto;
+}
+
+.home-wall-fold-open,
+.home-wall-fold {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 3px;
+  background-color: var(--wall-stone-a);
+  background-image: var(--stone-face-image);
+  background-size: 640px;
+  box-shadow:
+    inset 0 1px 0 var(--wall-edge-light),
+    inset 0 -2px 3px var(--wall-edge-dark);
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--engrave-ink);
+  text-shadow: 0 1px 0 var(--engrave-lip);
+}
+
+.home-wall-fold-open:hover,
+.home-wall-fold:hover {
+  background-image:
+    radial-gradient(circle, rgb(from var(--stone-glow) r g b / 0.4), transparent 70%),
+    var(--stone-face-image);
+}
+
+.home-wall-search-bar {
+  display: flex;
+  gap: 3px;
+}
+
+.home-wall-map.is-open {
+  display: grid;
+  justify-items: end;
+  gap: 3px;
+}
+
+.home-wall-map .home-wall-fold {
+  width: 2rem;
+  height: 2rem;
+  font-size: 1.1rem;
+}
+
+@media (max-width: 639px) {
+  .home-wall-map {
+    display: block;
+  }
+
+  .home-wall-search:not(.is-open) {
+    width: auto;
+  }
+}
+
+/* the map lives top-right, clear of search (top-left) and zoom (bottom-right) */
+.home-wall-map {
+  top: 1rem;
+  right: 1rem;
+  bottom: auto;
+  left: auto;
+}
+
+@media (max-width: 639px) {
+  .home-wall-map {
+    top: 0.6rem;
+    right: 0.6rem;
+  }
+
+  .home-wall-search.is-open {
+    width: calc(100% - 1.2rem);
+    z-index: 7;
+  }
+}
+
+/* ——— the short nav: THE WALL · About · [clock] [sentences] · theme ——— */
+
+.site-header .site-nav {
+  flex: 0 0 auto;
+}
+
+.site-header .site-nav .nav-link {
+  padding: 0 1.6rem;
+}
+
+.site-nav-centre {
+  display: flex;
+  flex: 1 1 auto;
+  gap: 3px;
+  min-width: 0;
+}
+
+.site-header .nav-stone {
+  display: flex;
+  min-height: 3.1rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-radius: 3px;
+  padding: 0 1rem;
+  background-color: var(--wall-stone-a);
+  background-image: var(--stone-face-image);
+  background-size: 640px;
+  box-shadow:
+    inset 0 1px 0 var(--wall-edge-light),
+    inset 1px 0 0 rgb(from var(--wall-edge-light) r g b / 0.5),
+    inset 0 -2px 3px var(--wall-edge-dark),
+    inset -1px 0 2px rgb(from var(--wall-edge-dark) r g b / 0.6);
+  color: var(--engrave-ink);
+  text-shadow:
+    0 1px 0 var(--engrave-lip),
+    0 -1px 0 var(--engrave-cut);
+  white-space: nowrap;
+}
+
+.site-header .nav-clock {
+  flex: 2 1 auto;
+  background-position: 360px 210px;
+}
+
+.site-header .nav-total {
+  flex: 1 1 auto;
+  background-position: 140px 470px;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.nav-clock-time {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+.nav-clock-label {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-style: italic;
+  opacity: 0.85;
+}
+
+@media (max-width: 639px) {
+  .site-header .site-nav {
+    order: 3;
+    flex: 0 0 auto;
+  }
+
+  .site-nav-centre {
+    order: 4;
+    flex: 1 1 0;
+  }
+
+  .site-header .nav-stone {
+    min-height: 2.6rem;
+    padding: 0 0.6rem;
+  }
+
+  .nav-clock-time {
+    font-size: 0.95rem;
+  }
+
+  .nav-clock-label {
+    display: none;
+  }
+
+  .site-header .nav-total {
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 639px) {
+  /* phone: [THE WALL][About][theme] over [clock][sentences] */
+  .site-header .wordmark {
+    order: 1;
+  }
+
+  .site-header .site-nav {
+    order: 2;
+    flex: 0 0 auto;
+  }
+
+  .site-header .site-header-theme {
+    order: 3;
+  }
+
+  .site-nav-centre {
+    order: 4;
+    flex: 1 1 100%;
+  }
+}
+
+/* ——— nav, revised: THE WALL · Engrave | clock over count | About · theme ——— */
+
+.site-header .nav-engrave {
+  flex: 0 0 auto;
+  padding: 0 1.4rem;
+  background-position: 500px 60px;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.06em;
+  color: var(--ember);
+  cursor: pointer;
+}
+
+.site-header .nav-engrave:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.site-header .nav-clock {
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  line-height: 1.1;
+}
+
+.nav-clock-total {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  opacity: 0.9;
+}
+
+.nav-clock-total strong {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--engrave-gild);
+}
+
+@media (max-width: 639px) {
+  /* phone: [THE WALL][Engrave][About][theme] over [clock / count] */
+  .site-header .wordmark {
+    order: 1;
+    padding: 0 0.9rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.16em;
+  }
+
+  .site-header .nav-engrave {
+    order: 2;
+    padding: 0 0.8rem;
+  }
+
+  .site-header .site-nav {
+    order: 3;
+  }
+
+  .site-header .site-header-theme {
+    order: 4;
+  }
+
+  .site-nav-centre {
+    order: 5;
+    flex: 1 1 100%;
+  }
+
+  .site-header .nav-clock {
+    min-height: 3rem;
+  }
+}
+
+/* Daylight gold on darker sandstone: the letters are deep gold-brown (AA on the
+   stone) and the gold itself lives in the sunlight halo around them. */
+.engraved-wall-svg .engraved-cell.is-gilded .engraved-text,
+.engraved-wall-svg .engraved-cell.is-gilded .engraved-meta,
+.engraved-wall-svg .engraved-cell.is-gilded .engraved-author {
+  text-shadow:
+    0 1px 0 var(--engrave-lip),
+    0 0 8px rgb(255 200 90 / 0.55),
+    0 0 18px rgb(255 190 70 / 0.35);
+}
+
+[data-theme="moonlight"] .engraved-wall-svg .engraved-cell.is-gilded .engraved-text,
+[data-theme="moonlight"] .engraved-wall-svg .engraved-cell.is-gilded .engraved-meta,
+[data-theme="moonlight"] .engraved-wall-svg .engraved-cell.is-gilded .engraved-author {
+  text-shadow:
+    0 1px 0 var(--engrave-lip),
+    0 0 10px rgb(180 205 255 / 0.5);
+}
+
+.engraved-wall-svg .engraved-cell.is-invite .engraved-text,
+.engraved-wall-svg .engraved-cell.is-invite .engraved-meta,
+.engraved-wall-svg .engraved-cell.is-invite .engraved-author {
+  color: var(--invite-ink);
+}
+
+.nav-clock-line {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.nav-clock-tagline {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+@media (max-width: 639px) {
+  .nav-clock-tagline {
+    font-size: 0.72rem;
+  }
+}
+
+/* the nav title: one sentence in one face, the time set as a word inside it */
+.nav-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  font-style: normal;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+  font-variation-settings: "SOFT" 40, "opsz" 24;
+}
+
+.nav-title-time {
+  display: inline-block;
+  min-width: 4.6em;
+  text-align: center;
+  font-family: inherit;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: 0.02em;
+  color: var(--engrave-gild);
+}
+
+@media (max-width: 639px) {
+  .nav-title {
+    font-size: 0.8rem;
+  }
+}
+
+.site-header .nav-engrave {
+  color: var(--invite-ink);
+}
+
+/* ——— lettering styles a sentence can be cut in ——— */
+
+.engraved-cell[data-style="italic"] .engraved-text {
+  font-style: italic;
+  font-weight: calc(380 + var(--acclaim, 0.5) * 320);
+}
+
+.engraved-cell[data-style="script"] .engraved-text {
+  font-family: var(--font-script), cursive;
+  font-size: calc(var(--engrave-size, 21px) * 1.32);
+  line-height: var(--engrave-line, 28px);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.engraved-cell[data-style="carved"] .engraved-text {
+  font-family: var(--font-carved), serif;
+  font-size: calc(var(--engrave-size, 21px) * 0.86);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.engraved-cell[data-style="modern"] .engraved-text {
+  font-family: var(--font-sans);
+  font-size: calc(var(--engrave-size, 21px) * 0.95);
+  font-weight: calc(450 + var(--acclaim, 0.5) * 300);
+  letter-spacing: -0.005em;
+}
+
+/* ——— the most famous: gold light by day, moonlight by night ———
+   The stone is burnt darker under them so light letters can shine; the
+   letters are filled with a light gradient and carry their own halo. */
+.stone-sunburn {
+  fill: var(--sunburn);
+}
+
+.stone-aura {
+  mix-blend-mode: screen;
+  opacity: 0.55;
+}
+
+.engraved-wall-svg .engraved-cell.is-famous .engraved-text {
+  background: var(--famous-fill);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: var(--famous-halo);
+}
+
+.engraved-wall-svg .engraved-cell.is-famous .engraved-meta,
+.engraved-wall-svg .engraved-cell.is-famous .engraved-author {
+  color: var(--famous-ink);
+  text-shadow: 0 0 8px rgb(from var(--aura-core) r g b / 0.6);
+  opacity: 1;
+}
+
+@keyframes famous-breathe {
+  50% {
+    filter: var(--famous-halo) brightness(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .engraved-wall-svg .engraved-cell.is-famous .engraved-text {
+    animation: none;
+  }
+}
+
+/* ===================================================================
+   STONE BLOCKS in HTML (About, Engrave, loading): the same weathered
+   stone as the wall, laid in courses with mortar between them.
+   =================================================================== */
+
+.stone-course {
+  display: grid;
+  gap: 4px;
+  padding: 4px;
+  background: var(--wall-joint);
+  border-radius: 6px;
+  box-shadow: var(--shadow-lift);
+}
+
+@media (min-width: 900px) {
+  .stone-course {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .stone-course > .span-2 { grid-column: span 2; }
+  .stone-course > .span-3 { grid-column: span 3; }
+  .stone-course > .span-4 { grid-column: span 4; }
+  .stone-course > .span-6 { grid-column: span 6; }
+  .stone-course > .tall-2 { grid-row: span 2; }
+}
+
+.stone-block {
+  position: relative;
+  border-radius: 3px;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background-color: var(--wall-stone-a);
+  background-image: var(--stone-face-image);
+  background-size: 1200px;
+  box-shadow:
+    inset 0 2px 0 var(--wall-edge-light),
+    inset 2px 0 0 rgb(from var(--wall-edge-light) r g b / 0.4),
+    inset 0 -6px 14px -6px var(--wall-edge-dark),
+    inset -4px 0 10px -6px var(--wall-edge-dark),
+    inset 0 0 40px -10px rgb(from var(--wall-edge-dark) r g b / 0.55);
+  color: var(--engrave-ink);
+  text-shadow:
+    0 1px 0 var(--engrave-lip),
+    0 -1px 0 var(--engrave-cut);
+}
+
+.stone-block:nth-child(3n + 1) { background-position: 130px 410px; }
+.stone-block:nth-child(3n + 2) { background-position: 520px 90px; }
+.stone-block:nth-child(3n) { background-position: 300px 640px; }
+
+.stone-block h1,
+.stone-block h2,
+.stone-block h3 {
+  font-family: var(--font-display);
+  color: var(--engrave-ink);
+}
+
+.stone-block p,
+.stone-block li {
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+
+.stone-block a {
+  color: var(--invite-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.stone-kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+/* The lead inscription is cut into a broad, honed stone. */
+.stone-block.is-feature {
+  display: grid;
+  place-content: center;
+  min-height: clamp(16rem, 42vh, 26rem);
+  text-align: center;
+}
+
+.stone-block.is-feature h1 {
+  font-size: clamp(2.2rem, 5.5vw, 4.2rem);
+  font-weight: 700;
+  line-height: 1.08;
+}
+
+/* a stone you can press */
+.stone-button {
+  cursor: pointer;
+  width: 100%;
+  text-align: center;
+  transition: transform 160ms var(--ease-monument);
+}
+
+.stone-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.stone-button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.stone-page {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 76rem;
+  padding: clamp(1rem, 3vw, 2rem) clamp(0.5rem, 2vw, 1.5rem) clamp(2rem, 5vw, 4rem);
+}
+
+/* skeleton: empty stones while the wall loads, the light sweeping across them */
+.stone-block.is-loading {
+  min-height: 7rem;
+  overflow: hidden;
+}
+
+.stone-block.is-loading::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgb(from var(--stone-glow) r g b / 0.28) 50%, transparent 70%);
+  background-size: 250% 100%;
+  animation: stone-sweep 1.8s ease-in-out infinite;
+}
+
+@keyframes stone-sweep {
+  from { background-position: 120% 0; }
+  to { background-position: -120% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stone-block.is-loading::after { animation: none; }
+}
+
+.engraved-block.is-openable {
+  cursor: pointer;
+}
+
+.engraved-block.is-openable:focus-visible {
+  outline: none;
+}
+
+.engraved-block.is-openable:focus-visible .engraved-edge {
+  stroke: var(--stone-glow);
+  stroke-width: 3;
+  opacity: 1;
+}
+
+/* ===================================================================
+   STONE MODAL: a stone opened in place. It rises from the wall and
+   grows to the middle; 👍 and 👎 fade in once it has arrived.
+   =================================================================== */
+
+.stone-modal {
+  --slab-gutter: clamp(0.85rem, 3vw, 1.5rem);
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: var(--slab-gutter);
+}
+
+.stone-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgb(var(--veil-rgb) / 0.55);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  transition: opacity 320ms var(--ease-monument);
+  cursor: zoom-out;
+}
+
+.stone-modal.is-open .stone-modal-backdrop {
+  opacity: 1;
+}
+
+.stone-modal-slab {
+  position: relative;
+  width: min(100%, 52rem);
+  filter:
+    drop-shadow(3px 6px 5px rgb(0 0 0 / 0.64))
+    drop-shadow(8px 20px 21px rgb(0 0 0 / 0.52));
+  transform-origin: center;
+  transition:
+    transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 320ms ease;
+}
+
+.stone-modal-material {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  filter: url(#stone-modal-edge);
+}
+
+/* Clip the material before applying the border and inner shadows to its alpha. */
+.stone-modal-material-face {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  clip-path: var(--slab-outline, inset(0 round 3px));
+  background-color: var(--wall-stone-a);
+  background-image:
+    linear-gradient(var(--slab-tint, transparent), var(--slab-tint, transparent)),
+    var(--stone-face-image);
+  background-size: auto, var(--slab-texture-size, 1200px);
+  background-position: center, var(--slab-texture-position, center);
+}
+
+.stone-modal-inscription-light {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: screen;
+  opacity: 0.72;
+}
+
+[data-theme="moonlight"] .stone-modal-inscription-light {
+  visibility: hidden;
+}
+
+.stone-modal-slab:has(.stone-modal-stone.is-famous) {
+  --slab-tint: var(--sunburn);
+}
+
+.stone-modal .stone-modal-stone.stone-block {
+  position: relative;
+  display: grid;
+  gap: 1.1rem;
+  min-height: min(60dvh, 26rem);
+  max-height: calc(100dvh - 2 * var(--slab-gutter));
+  align-content: safe center;
+  padding: clamp(2rem, 5vw, 3.5rem) clamp(1.5rem, 5vw, 3.5rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  text-align: center;
+  mask: none;
+  background: none;
+  box-shadow: none;
+  outline: none;
+}
+
+.stone-modal-cell {
+  display: block;
+  height: auto;
+}
+
+.stone-modal .stone-modal-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4.4vw, 3.2rem);
+  line-height: 1.18;
+  font-weight: 650;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  --engrave-size: clamp(1.8rem, 4.4vw, 3.2rem);
+  --engrave-line: 1.18;
+}
+
+.stone-modal .stone-modal-stone.is-famous .stone-modal-text {
+  background: var(--famous-fill);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: var(--famous-halo);
+}
+
+.stone-modal .stone-modal-author {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-style: italic;
+  text-align: right;
+}
+
+.stone-modal-stone.is-famous .stone-modal-author,
+.stone-modal-stone.is-famous .stone-modal-fame,
+.stone-modal-stone.is-famous .stone-modal-note {
+  color: var(--famous-ink);
+}
+
+.stone-modal-fame {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.stone-modal-marks {
+  display: inline-flex;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+}
+
+.stone-modal-marks span {
+  opacity: 0.25;
+}
+
+.stone-modal-marks span.is-on {
+  opacity: 1;
+  color: var(--engrave-gild);
+}
+
+.stone-modal-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.375rem, 2vw, 0.75rem);
+  width: min(100%, 24rem);
+  justify-self: center;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* the buttons fade in once the stone has arrived, and out before it leaves */
+.stone-modal.is-open .stone-modal-actions {
+  pointer-events: auto;
+  animation: stone-actions-in 280ms ease 380ms both;
+}
+
+.stone-modal.is-closing .stone-modal-actions {
+  animation: stone-actions-out 160ms ease both;
+}
+
+@keyframes stone-actions-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes stone-actions-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.stone-vote {
+  --vote-bed: #493c31;
+  --vote-wash: rgb(61 49 39 / 0.88);
+  --vote-ink: #fff1dd;
+  --vote-count: #e9d8bf;
+  --vote-accent: #ead09b;
+  --vote-seam: #3b2b21;
+  --vote-lip: rgb(244 221 183 / 0.57);
+  --vote-well: rgb(24 18 13 / 0.44);
+  --vote-focus: #fff1d2;
+  --vote-rim: inset 0 1px 0 var(--vote-lip), inset 0 -2px 3px rgb(0 0 0 / 0.44);
+  --vote-seat: 0 1px 0 rgb(255 235 198 / 0.28), 0 2px 4px rgb(27 18 10 / 0.53);
+  --vote-pressed: inset 0 2px 5px rgb(0 0 0 / 0.65), inset 0 -1px 0 var(--vote-lip);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "mark label";
+  align-items: center;
+  column-gap: clamp(0.35rem, 1.8vw, 0.65rem);
+  min-width: 0;
+  min-height: 3.125rem;
+  padding: 0.4rem clamp(0.35rem, 2vw, 0.6rem);
+  border: 1px solid var(--vote-seam);
+  border-radius: 5px;
+  color: var(--vote-ink);
+  background-color: var(--vote-bed);
+  background-image: linear-gradient(var(--vote-wash), var(--vote-wash)), var(--stone-face-image);
+  background-position: 0 0, 36% 42%;
+  background-size: 100% 100%, 480px;
+  box-shadow: var(--vote-rim), var(--vote-seat);
+  text-align: start;
+  text-shadow: 0 1px 0 rgb(0 0 0 / 0.75);
+  cursor: pointer;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.stone-vote[data-kind="down"] {
+  --vote-bed: #433830;
+  --vote-wash: rgb(57 47 43 / 0.9);
+  --vote-accent: #e4c4b8;
+}
+
+[data-theme="moonlight"] .stone-vote {
+  --vote-bed: #2a333a;
+  --vote-wash: rgb(33 42 49 / 0.86);
+  --vote-ink: #edf3f5;
+  --vote-count: #cddbe2;
+  --vote-accent: #c8dfe9;
+  --vote-seam: #141c21;
+  --vote-lip: rgb(194 222 235 / 0.46);
+  --vote-well: rgb(11 16 21 / 0.44);
+  --vote-focus: #e0f5ff;
+  --vote-seat: 0 1px 0 rgb(192 216 232 / 0.28), 0 2px 4px rgb(0 0 0 / 0.66);
+}
+
+[data-theme="moonlight"] .stone-vote[data-kind="down"] {
+  --vote-accent: #ddced2;
+}
+
+.stone-vote:has(.stone-vote-count) {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "mark label count";
+}
+
+.stone-vote-mark {
+  grid-area: mark;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 3px;
+  color: var(--vote-accent);
+  background-color: var(--vote-well);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.7), 0 1px 0 var(--vote-lip);
+}
+
+.stone-vote-mark > svg:first-child {
+  filter: drop-shadow(0 1px 0 rgb(0 0 0 / 0.75));
+}
+
+.stone-vote-label {
+  grid-area: label;
+  font-size: 0.875rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.stone-vote-count {
+  grid-area: count;
+  padding-inline-start: 0.5rem;
+  border-inline-start: 1px solid var(--vote-lip);
+  color: var(--vote-count);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.stone-vote-check {
+  position: absolute;
+  inset-inline-end: -0.22rem;
+  inset-block-end: -0.2rem;
+  box-sizing: content-box;
+  padding: 1px;
+  border-radius: 50%;
+  color: var(--vote-seam);
+  background-color: var(--vote-accent);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.55);
+}
+
+@media (hover: hover) {
+  .stone-vote:hover:not(:disabled) {
+    border-color: var(--vote-accent);
+    box-shadow: inset 0 1px 0 var(--vote-accent), var(--vote-rim), var(--vote-seat);
+  }
+}
+
+.stone-vote:active:not(:disabled),
+.stone-vote[aria-pressed="true"] {
+  border-color: var(--vote-accent);
+  box-shadow: var(--vote-pressed);
+}
+
+.stone-vote:focus-visible {
+  outline: 2px solid var(--vote-focus);
+  outline-offset: -4px;
+}
+
+.stone-vote:disabled {
+  cursor: default;
+}
+
+@media (max-width: 480px) {
+  .stone-vote:has(.stone-vote-count) {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "mark label" "mark count";
+    grid-template-rows: 1fr auto;
+  }
+
+  .stone-vote:has(.stone-vote-count) .stone-vote-label {
+    align-self: start;
+  }
+
+  .stone-vote-count {
+    align-self: start;
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .stone-vote[aria-pressed="true"] { border: 2px solid Highlight; }
+  .stone-vote:focus-visible { outline-color: Highlight; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stone-vote { transition: none; }
+}
+
+.stone-modal .stone-modal-note {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.stone-modal-error {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--invite-ink);
+}
+
+.stone-modal-close {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.8rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 999px;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: inherit;
+  opacity: 0.7;
+}
+
+.stone-modal-close:hover {
+  opacity: 1;
+}
+
+.stone-modal.is-closing .stone-modal-backdrop {
+  opacity: 0;
+  transition-delay: 180ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stone-modal-slab,
+  .stone-modal-backdrop {
+    transition: none;
+  }
+
+  .stone-modal.is-open .stone-modal-actions {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* lettering styles keep their character at modal size */
+.stone-modal .engraved-cell[data-style="script"] .stone-modal-text {
+  font-family: var(--font-script), cursive;
+  font-size: clamp(2.3rem, 5.6vw, 4rem);
+}
+
+.stone-modal .engraved-cell[data-style="carved"] .stone-modal-text {
+  font-family: var(--font-carved), serif;
+  font-size: clamp(1.5rem, 3.6vw, 2.6rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.stone-modal .engraved-cell[data-style="italic"] .stone-modal-text {
+  font-style: italic;
+}
+
+.stone-modal .engraved-cell[data-style="modern"] .stone-modal-text {
+  font-family: var(--font-sans);
+}
+
+/* ——— History ——— */
+
+.history-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.9rem 1rem;
+}
+
+.history-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid rgb(from var(--engrave-ink) r g b / 0.3);
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-decoration: none !important;
+  color: var(--engrave-ink) !important;
+}
+
+.history-chip span:last-child {
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+.history-chip[data-active="true"] {
+  border-color: transparent;
+  background: rgb(from var(--engrave-ink) r g b / 0.14);
+  color: var(--engrave-gild) !important;
+}
+
+.stone-block.history-stone {
+  display: block;
+  text-decoration: none !important;
+  color: var(--engrave-ink) !important;
+  transition: box-shadow 160ms var(--ease-monument);
+}
+
+.history-winner {
+  margin-top: 0.9rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 650;
+  line-height: 1.35;
+  color: var(--engrave-gild);
+}
+
+.history-winner span {
+  display: block;
+  margin-top: 0.35rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+/* the order of the wall: Rising · Most 🔥 · New, three stones at the top centre */
+.home-wall-sort {
+  position: absolute;
+  top: 1rem;
+  left: 50%;
+  z-index: 6;
+  display: flex;
+  gap: 3px;
+  transform: translateX(-50%);
+  border-radius: 6px;
+  padding: 3px;
+  background: var(--wall-joint);
+  box-shadow: var(--shadow-lift);
+}
+
+.home-wall-sort-stone {
+  min-height: 2.5rem;
+  border-radius: 3px;
+  padding: 0 1rem;
+  background-color: var(--wall-stone-a);
+  background-image: var(--stone-face-image);
+  background-size: 640px;
+  box-shadow:
+    inset 0 1px 0 var(--wall-edge-light),
+    inset 0 -2px 3px var(--wall-edge-dark);
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 650;
+  color: var(--engrave-ink);
+  text-shadow: 0 1px 0 var(--engrave-lip);
+}
+
+.home-wall-sort-stone:nth-child(2) { background-position: 210px 80px; }
+.home-wall-sort-stone:nth-child(3) { background-position: 430px 260px; }
+
+.home-wall-sort-stone[data-active="true"] {
+  color: var(--engrave-gild);
+  background-image:
+    radial-gradient(ellipse at 50% 45%, rgb(from var(--stone-glow) r g b / 0.5), transparent 75%),
+    var(--stone-face-image);
+}
+
+@media (max-width: 639px) {
+  .home-wall-sort {
+    top: auto;
+    bottom: 0.6rem;
+  }
+  .home-wall-sort-stone {
+    padding: 0 0.7rem;
+    font-size: 0.82rem;
+  }
+}
+
+/* ===================================================================
+   ON STONE: anything carved into a stone (page tablets, dialogs, the note
+   form) re-tunes the theme tokens so ordinary text, labels, fields and
+   buttons read as engraving on that stone, by sun and by moon.
+   =================================================================== */
+
+.on-stone {
+  --paper: #1f1203;
+  --mist: #2c1c09;
+  --ash: #3b2913;
+  --bronze: #241500;
+  --ember: #4e1804;
+  --flame: #4e1804;
+  --blood: #5a1408;
+  --on-ember: #fffaf3;
+  --line: rgb(31 18 3 / 0.22);
+  --line-strong: rgb(31 18 3 / 0.38);
+  --stone: rgb(255 244 222 / 0.32);
+  --ink: rgb(255 244 222 / 0.22);
+  --raised: rgb(255 244 222 / 0.4);
+  --void: rgb(255 244 222 / 0.28);
+  color: var(--paper);
+}
+
+[data-theme="moonlight"] .on-stone {
+  --paper: #f3f6fd;
+  --mist: #d9dfeb;
+  --ash: #b9c1cf;
+  --bronze: #e6eeff;
+  --ember: #ea845b;
+  --flame: #f3a57c;
+  --blood: #f09080;
+  --on-ember: #0f1420;
+  --line: rgb(230 238 255 / 0.18);
+  --line-strong: rgb(230 238 255 / 0.32);
+  --stone: rgb(255 255 255 / 0.05);
+  --ink: rgb(255 255 255 / 0.04);
+  --raised: rgb(255 255 255 / 0.08);
+  --void: rgb(0 0 0 / 0.25);
+}
+
+/* the page as a wall: a mortar frame, the content carved on one great stone */
+.stone-frame {
+  flex: 1 1 auto;
+  width: 100%;
+  padding: clamp(0.5rem, 1.6vw, 1.25rem);
+}
+
+.stone-tablet {
+  position: relative;
+  min-width: 0;
+  min-height: 100%;
+  border: 4px solid var(--wall-joint);
+  border-radius: 6px;
+  background-color: var(--reading-bed);
+  background-image:
+    linear-gradient(var(--reading-wash), var(--reading-wash)),
+    var(--stone-face-image-1);
+  background-size: 100% 100%, 1200px;
+  background-position: 0 0, 130px 410px;
+  box-shadow:
+    inset 0 2px 0 var(--wall-edge-light),
+    inset 0 -10px 22px -10px var(--wall-edge-dark),
+    inset 0 0 80px -18px rgb(from var(--wall-edge-dark) r g b / 0.55),
+    var(--shadow-lift);
+}
+
+/* cards carved inside a page read as smaller stones set into it */
+.on-stone .inscribe,
+.on-stone .panel,
+.on-stone .message-card,
+.on-stone .pay-plaque,
+.on-stone .edition-plaque,
+.on-stone .archive-exhibit,
+.on-stone .rite-step,
+.on-stone .empty-monument {
+  border-color: var(--line);
+  background: rgb(from var(--wall-stone-b) r g b / 0.55);
+  box-shadow:
+    inset 0 1px 0 var(--wall-edge-light),
+    inset 0 -3px 6px -3px var(--wall-edge-dark);
+}
+
+/* ——— dialogs are stones too ——— */
+
+.dialog-overlay {
+  background: rgb(var(--veil-rgb) / 0.62);
+  backdrop-filter: blur(3px);
+}
+
+.dialog-sheet {
+  border: 4px solid var(--wall-joint) !important;
+  background-color: var(--wall-stone-a);
+  background-image: var(--stone-face-image);
+  background-size: 1200px;
+  box-shadow:
+    inset 0 2px 0 var(--wall-edge-light),
+    inset 0 -8px 18px -8px var(--wall-edge-dark),
+    inset 0 0 60px -14px rgb(from var(--wall-edge-dark) r g b / 0.55),
+    0 30px 80px -20px rgb(0 0 0 / 0.65);
+}
+
+/* ——— the note form, as stones ——— */
+
+.feedback-course {
+  margin: 0 auto;
+  max-width: 76rem;
+  padding: clamp(1rem, 3vw, 2rem) clamp(0.5rem, 2vw, 1.5rem) clamp(2rem, 5vw, 3rem);
+}
+
+.feedback-course .note-plaque {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+.stone-block.is-feature h2 {
+  font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+/* page blocks and nav stones use the three stone types too */
+:root,
+[data-theme="daylight"] {
+  --stone-face-image-1: url("/stone-face-sun-1.webp");
+  --stone-face-image-2: url("/stone-face-sun-2.webp");
+}
+
+[data-theme="moonlight"] {
+  --stone-face-image-1: url("/stone-face-moon-1.webp");
+  --stone-face-image-2: url("/stone-face-moon-2.webp");
+}
+
+.stone-block:nth-child(3n + 2),
+.site-header .nav-link:nth-child(2n),
+.home-wall-sort-stone:nth-child(2),
+.theme-option:nth-child(2) {
+  --stone-face-image: var(--stone-face-image-1);
+}
+
+.stone-block:nth-child(3n),
+.site-header .nav-clock,
+.home-wall-sort-stone:nth-child(3),
+.history-chip {
+  --stone-face-image: var(--stone-face-image-2);
+}
+
+/* ===================================================================
+   FULL WALL: no page shows a background. Stone courses run edge to edge
+   and down to the footer; framed pages are one great stone, edge to edge.
+   =================================================================== */
+
+.stone-page {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  max-width: none;
+  padding: 0;
+}
+
+.stone-page > .stone-course,
+.feedback-course > .stone-course {
+  flex: 1 1 auto;
+  border-radius: 0;
+  box-shadow: none;
+  align-content: stretch;
+}
+
+.feedback-course {
+  max-width: none;
+  padding: 0;
+}
+
+.stone-page + .feedback-course > .stone-course,
+.stone-page > .stone-course + * {
+  border-top: 0;
+}
+
+.stone-frame {
+  display: flex;
+  padding: 0;
+}
+
+.stone-tablet {
+  flex: 1 1 auto;
+  border-radius: 0;
+  box-shadow:
+    inset 0 2px 0 var(--wall-edge-light),
+    inset 0 -10px 22px -10px var(--wall-edge-dark),
+    inset 0 0 80px -18px rgb(from var(--wall-edge-dark) r g b / 0.55);
+}
+
+#content {
+  background: var(--wall-joint);
+}
+
+/* Random Mode: SHOW ME ANOTHER HUMAN */
+.home-wall-another {
+  position: absolute;
+  left: 50%;
+  bottom: 1rem;
+  z-index: 6;
+  transform: translateX(-50%);
+  min-height: 2.8rem;
+  border: 3px solid var(--wall-joint);
+  border-radius: 6px;
+  padding: 0 1.4rem;
+  background-color: var(--wall-stone-a);
+  background-image: var(--stone-face-image-2);
+  background-size: 640px;
+  box-shadow:
+    inset 0 1px 0 var(--wall-edge-light),
+    inset 0 -2px 4px var(--wall-edge-dark),
+    var(--shadow-lift);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--engrave-ink);
+  text-shadow: 0 1px 0 var(--engrave-lip);
+}
+
+.home-wall-another:hover:not(:disabled) {
+  background-image:
+    radial-gradient(ellipse at 50% 45%, rgb(from var(--stone-glow) r g b / 0.5), transparent 75%),
+    var(--stone-face-image-2);
+}
+
+.home-wall-notice {
+  position: absolute;
+  left: 50%;
+  top: 4.2rem;
+  z-index: 6;
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  transform: translateX(-50%);
+  max-width: min(36rem, calc(100% - 2rem));
+  border: 3px solid var(--wall-joint);
+  border-radius: 6px;
+  padding: 0.5rem 0.9rem;
+  background-color: var(--wall-stone-a);
+  background-image: var(--stone-face-image-1);
+  background-size: 640px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--engrave-ink);
+  box-shadow: var(--shadow-lift);
+}
+
+.home-wall-sort {
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: calc(100% - 9rem);
+}
+
+@media (max-width: 639px) {
+  .home-wall-another {
+    bottom: 3.8rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+  }
+  .home-wall-sort {
+    max-width: calc(100% - 1.2rem);
+  }
+}
+
+/* ——— margins of plain stone around page content ——— */
+
+.stone-page-grid {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  background: var(--wall-joint);
+}
+
+.stone-page-content {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.stone-page-content > .stone-course {
+  flex: 1 1 auto;
+  padding: 4px 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.stone-margin {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .stone-page-grid {
+    --stone-margin-width: clamp(4.5rem, 9vw, 9rem);
+    grid-template-columns: minmax(var(--stone-margin-width), 1fr) minmax(0, 72rem) minmax(var(--stone-margin-width), 1fr);
+  }
+
+  .stone-margin {
+    display: flex;
+    flex-direction: column;
+    /* Only the content column sets the height. The last course meets the footer. */
+    contain: size;
+    overflow: clip;
+    padding-block: 1px;
+  }
+
+  .stone-margin.is-left {
+    padding-inline-start: 1px;
+  }
+
+  .stone-margin.is-right {
+    padding-inline-end: 1px;
+  }
+}
+
+.stone-margin-block {
+  block-size: 9rem;
+  flex: none;
+  border-radius: 3px;
+  background-color: var(--wall-stone-a);
+  background-image: var(--stone-face-image);
+  background-size: 1200px;
+  box-shadow:
+    inset 0 2px 0 var(--wall-edge-light),
+    inset 0 -6px 14px -6px var(--wall-edge-dark),
+    inset 0 0 40px -10px rgb(from var(--wall-edge-dark) r g b / 0.55);
+}
+
+.stone-margin-block:nth-child(3n + 2) {
+  --stone-face-image: var(--stone-face-image-1);
+  background-position: 300px 120px;
+}
+
+.stone-margin-block:nth-child(3n) {
+  --stone-face-image: var(--stone-face-image-2);
+  background-position: 640px 480px;
+}
+
+.stone-margin.is-right .stone-margin-block:nth-child(3n + 1) {
+  background-position: 510px 270px;
+}
+
+.stone-page-content .feedback-course > .stone-course {
+  padding-bottom: 4px;
+}
+
+/* ===================================================================
+   NAV MODE: one stone naming the current mode; it opens a menu of all.
+   SPACERS: plain stones at the navbar's outer ends on wide screens.
+   =================================================================== */
+
+.nav-modes {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+}
+
+.site-header .nav-mode-button,
+.site-header .nav-spacer {
+  display: flex;
+  min-height: 3.1rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  background-color: var(--wall-stone-a);
+  background-image: var(--stone-face-image);
+  background-size: 640px;
+  box-shadow:
+    inset 0 1px 0 var(--wall-edge-light),
+    inset 1px 0 0 rgb(from var(--wall-edge-light) r g b / 0.5),
+    inset 0 -2px 3px var(--wall-edge-dark),
+    inset -1px 0 2px rgb(from var(--wall-edge-dark) r g b / 0.6);
+}
+
+.site-header .nav-mode-button {
+  --stone-face-image: var(--stone-face-image-1);
+  gap: 0.45rem;
+  padding: 0 1rem;
+  background-position: 200px 90px;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--engrave-gild);
+  cursor: pointer;
+}
+
+.nav-mode-caret {
+  font-size: 0.75rem;
+  opacity: 0.8;
+}
+
+.nav-mode-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 50;
+  display: grid;
+  gap: 3px;
+  width: max-content;
+  min-width: 15rem;
+  max-width: calc(100vw - 1rem);
+  border-radius: 2.5px;
+  padding: 1px;
+  background: var(--wall-joint);
+  box-shadow: 0 18px 40px -16px rgb(0 0 0 / 0.7);
+  animation: nav-menu-in 160ms ease both;
+}
+
+@keyframes nav-menu-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+.nav-mode-item {
+  display: grid;
+  gap: 0.1rem;
+  border-radius: 3px;
+  padding: 0.6rem 0.9rem;
+  text-align: left;
+  background-color: var(--wall-stone-a);
+  background-image: var(--stone-face-image);
+  background-size: 640px;
+  box-shadow:
+    inset 0 1px 0 var(--wall-edge-light),
+    inset 0 -2px 3px var(--wall-edge-dark);
+  color: var(--engrave-ink);
+  cursor: pointer;
+}
+
+.nav-mode-item:nth-child(2n) { --stone-face-image: var(--stone-face-image-1); background-position: 300px 120px; }
+.nav-mode-item:nth-child(3n) { --stone-face-image: var(--stone-face-image-2); background-position: 520px 380px; }
+
+.nav-mode-item strong {
+  font-family: var(--font-display);
+  font-size: 1rem;
+}
+
+.nav-mode-item span {
+  font-size: 0.78rem;
+  opacity: 0.85;
+}
+
+.nav-mode-item:hover,
+.nav-mode-item[data-active="true"] {
+  background-image:
+    radial-gradient(ellipse at 40% 50%, rgb(from var(--stone-glow) r g b / 0.45), transparent 75%),
+    var(--stone-face-image);
+}
+
+.nav-mode-item[data-active="true"] strong {
+  color: var(--engrave-gild);
+}
+
+/* edge stones: only where the screen is wider than the navbar's content */
+.site-header .nav-spacer {
+  display: none;
+}
+
+@media (min-width: 1400px) {
+  .site-header .nav-spacer {
+    display: flex;
+    flex: 0 0 calc((100vw - 82rem) / 4);
+  }
+  .site-header .nav-spacer.is-left.s-1,
+  .site-header .nav-spacer.is-right.s-2 {
+    flex-basis: calc((100vw - 82rem) / 4 * 0.8);
+  }
+  .site-header .nav-spacer.is-left.s-2,
+  .site-header .nav-spacer.is-right.s-1 {
+    --stone-face-image: var(--stone-face-image-2);
+    flex-basis: calc((100vw - 82rem) / 4 * 1.2);
+    background-position: 330px 140px;
+  }
+}
+
+@media (max-width: 639px) {
+  .site-header .nav-mode-button {
+    min-height: 2.6rem;
+    padding: 0 0.7rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* ===================================================================
+   DEEPER ENGRAVING: letters cut into the stone. The cut's upper wall
+   casts shadow into the letter, its lower lip catches the light.
+   =================================================================== */
+
+:root,
+[data-theme="daylight"] {
+  --engrave-cut: rgb(46 28 6 / 0.72);
+  --engrave-lip: rgb(255 248 230 / 0.95);
+  --engrave-shade: rgb(40 22 4 / 0.45);
+}
+
+[data-theme="moonlight"] {
+  --engrave-cut: rgb(0 0 0 / 0.95);
+  --engrave-lip: rgb(255 255 255 / 0.16);
+  --engrave-shade: rgb(0 0 0 / 0.75);
+}
+
+.engraved-text,
+.stone-block h1,
+.stone-block h2,
+.stone-block h3,
+.stone-block p,
+.stone-block li,
+.stone-modal-text,
+.site-header .nav-link,
+.site-header .nav-stone,
+.site-header .nav-mode,
+.on-stone h1,
+.on-stone h2,
+.on-stone h3,
+.on-stone p {
+  text-shadow:
+    0 -1px 0 var(--engrave-cut),
+    0 -2px 2px var(--engrave-shade),
+    0 1px 0 var(--engrave-lip),
+    0 1.5px 1px var(--engrave-lip);
+}
+
+/* Featured letters carry their own relief. */
+.engraved-cell.is-famous .engraved-text,
+.stone-block.is-feature h1,
+.stone-block.is-feature h2,
+.stone-modal-stone.is-famous .stone-modal-text {
+  text-shadow: none;
+}
+
+@media (max-width: 639px) {
+  .site-header .nav-modes {
+    order: 1;
+  }
+}
+
+/* ===================================================================
+   ENGRAVED FIELDS AND STONE BUTTONS on any stone (the note form, the
+   writing dialog, framed pages): inputs are hollows cut into the stone,
+   buttons and choices are small stones set into it.
+   =================================================================== */
+
+.on-stone .field,
+.stone-block .field,
+.dialog-sheet .field,
+.on-stone input[type="text"],
+.on-stone input[type="email"],
+.on-stone input[type="search"],
+.on-stone textarea {
+  border: 0;
+  border-radius: 4px;
+  background: rgb(from var(--wall-joint) r g b / 0.22);
+  box-shadow:
+    inset 0 3px 6px rgb(from var(--wall-edge-dark) r g b / 0.95),
+    inset 0 1px 2px rgb(0 0 0 / 0.45),
+    inset 0 -1px 0 var(--wall-edge-light),
+    0 1px 0 var(--wall-edge-light);
+  color: var(--engrave-ink);
+  font-family: var(--font-display);
+  text-shadow: none;
+}
+
+.on-stone .field::placeholder,
+.stone-block .field::placeholder,
+.dialog-sheet .field::placeholder,
+.on-stone textarea::placeholder,
+.on-stone input::placeholder {
+  color: rgb(from var(--engrave-ink) r g b / 0.62);
+}
+
+.on-stone .field:focus,
+.stone-block .field:focus,
+.dialog-sheet .field:focus,
+.on-stone textarea:focus,
+.on-stone input:focus {
+  outline: none;
+  box-shadow:
+    inset 0 3px 6px rgb(from var(--wall-edge-dark) r g b / 0.95),
+    inset 0 1px 2px rgb(0 0 0 / 0.45),
+    0 0 0 2px rgb(from var(--stone-glow) r g b / 0.75);
+}
+
+.on-stone .btn,
+.stone-block .btn,
+.dialog-sheet .btn,
+.on-stone .note-choice,
+.stone-block .note-choice {
+  border: 3px solid var(--wall-joint);
+  border-radius: 5px;
+  background-color: var(--wall-stone-a);
+  background-image: var(--stone-face-image-2);
+  background-size: 640px;
+  box-shadow:
+    inset 0 1px 0 var(--wall-edge-light),
+    inset 0 -3px 5px var(--wall-edge-dark),
+    0 4px 10px -6px rgb(0 0 0 / 0.6);
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--engrave-ink);
+  text-shadow:
+    0 -1px 0 var(--engrave-cut),
+    0 1px 0 var(--engrave-lip);
+  transition: transform 120ms ease;
+}
+
+.on-stone .btn-primary,
+.stone-block .btn-primary,
+.dialog-sheet .btn-primary {
+  color: var(--invite-ink);
+  letter-spacing: 0.04em;
+}
+
+.on-stone .note-choice:hover,
+.stone-block .note-choice:hover {
+  background-image:
+    radial-gradient(ellipse at 50% 45%, rgb(from var(--stone-glow) r g b / 0.5), transparent 75%),
+    var(--stone-face-image-2);
+}
+
+.on-stone .btn:active:not(:disabled),
+.stone-block .btn:active:not(:disabled),
+.dialog-sheet .btn:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 5px var(--wall-edge-dark),
+    0 1px 3px -2px rgb(0 0 0 / 0.6);
+}
+
+/* the chosen choice is pressed into the stone */
+.on-stone .note-choice:has(input:checked),
+.stone-block .note-choice:has(input:checked) {
+  color: var(--engrave-gild);
+  background-image:
+    radial-gradient(ellipse at 50% 45%, rgb(from var(--stone-glow) r g b / 0.45), transparent 75%),
+    var(--stone-face-image-1);
+  box-shadow:
+    inset 0 3px 6px var(--wall-edge-dark),
+    inset 0 -1px 0 var(--wall-edge-light);
+}
+
+/* ===================================================================
+   HAND-CUT EDGES: no straight edge on any stone, not even a button or a
+   plain spacer. Each edge is a smooth, wandering spline (like the home
+   wall's stones), built from mask layers: four edge strips and an opaque
+   centre. Mask layers work in Firefox, Chrome and Safari alike.
+   =================================================================== */
+
+
+.stone-block,
+.stone-margin-block,
+.stone-tablet,
+.stone-modal-stone,
+.dialog-sheet,
+.site-footer,
+.site-header .wordmark,
+.site-header .nav-link,
+.site-header .nav-stone,
+.site-header .site-header-theme,
+.site-header .nav-mode-button,
+.site-header .nav-spacer,
+.nav-mode-item,
+.home-wall-another,
+.home-wall-notice,
+.home-wall-fold,
+.home-wall-zoom button,
+.home-wall-search-bar,
+.on-stone .btn,
+.stone-block .btn,
+.dialog-sheet .btn,
+.on-stone .note-choice,
+.stone-block .note-choice,
+.history-chip {
+  -webkit-mask: var(--edge-0);
+  mask: var(--edge-0);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.stone-block:nth-child(3n + 2),
+.stone-margin-block:nth-child(3n + 2),
+.site-header .nav-link:nth-child(2n),
+.site-header .nav-spacer.s-2,
+.nav-mode-item:nth-child(2n),
+.home-wall-zoom button:nth-child(2n),
+.on-stone .note-choice:nth-child(2n) {
+  -webkit-mask: var(--edge-1);
+  mask: var(--edge-1);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.stone-block:nth-child(3n),
+.stone-margin-block:nth-child(3n),
+.site-header .nav-stone,
+.site-header .nav-mode-button,
+.nav-mode-item:nth-child(3n),
+.home-wall-another,
+.on-stone .note-choice:nth-child(3n) {
+  -webkit-mask: var(--edge-2);
+  mask: var(--edge-2);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+/* lighter joints: the wandering edges already open the mortar between stones */
+.stone-course,
+.stone-page-grid,
+.stone-margin,
+.site-header .site-header-inner,
+.nav-mode-menu,
+.home-wall-sort {
+  gap: 1px;
+}
+
+.stone-course {
+  padding: 1px;
+}
+
+.stone-page-content > .stone-course {
+  padding: 1px 0;
+}
+
+.site-header {
+  padding: 1px;
+}
+
+.stone-tablet,
+.dialog-sheet {
+  border-width: 0 !important;
+}
+
+/* softer bevels: the edge shading no longer reads as a dark frame */
+.stone-block,
+.stone-margin-block,
+.stone-tablet {
+  box-shadow:
+    inset 0 1px 0 rgb(from var(--wall-edge-light) r g b / 0.6),
+    inset 0 -4px 10px -6px rgb(from var(--wall-edge-dark) r g b / 0.7),
+    inset 0 0 36px -14px rgb(from var(--wall-edge-dark) r g b / 0.4);
+}
+
+/* a mask would also cut a focus ring away: draw focus inside instead */
+.site-header .nav-link:focus-visible,
+.site-header .nav-mode-button:focus-visible,
+.on-stone .btn:focus-visible,
+.stone-block .btn:focus-visible {
+  outline: none;
+  box-shadow:
+    inset 0 0 0 3px rgb(from var(--stone-glow) r g b / 0.9),
+    inset 0 -2px 3px var(--wall-edge-dark);
+}
+
+/* masked stones sit on mortar, so the chips show the joint behind */
+.stone-modal-stone,
+.dialog-sheet {
+  background-color: var(--wall-stone-a);
+}
+
+/* phones: the second nav course is filled edge to edge */
+@media (max-width: 639px) {
+  .site-header .site-nav .nav-link {
+    flex: 1 1 auto;
+  }
+  .site-header .site-header-theme {
+    flex: 0 0 4rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .site-header .site-header-theme {
+    flex: 1 1 4rem;
+  }
+  .home-wall-another {
+    white-space: nowrap;
+    font-size: 0.72rem;
+    padding: 0 0.9rem;
+    letter-spacing: 0.05em;
+  }
+}
+
+/* ===================================================================
+   GLOW ON THE LETTERS, NOT THE STONE: reaching a stone (hover, focus)
+   lights its words with an outer glow; no circle of light on the face.
+   =================================================================== */
+
+:root,
+[data-theme="daylight"] {
+  --text-glow:
+    0 0 6px rgb(255 214 110 / 0.95),
+    0 0 14px rgb(255 190 60 / 0.7),
+    0 0 26px rgb(255 170 40 / 0.45);
+}
+
+[data-theme="moonlight"] {
+  --text-glow:
+    0 0 6px rgb(205 222 255 / 0.95),
+    0 0 14px rgb(160 190 255 / 0.65),
+    0 0 26px rgb(120 160 255 / 0.4);
+}
+
+.engraved-block:hover .engraved-text,
+.engraved-block:focus-visible .engraved-text,
+.engraved-block.is-lit .engraved-text {
+  text-shadow: var(--text-glow);
+  transition: text-shadow 220ms var(--ease-monument);
+}
+
+/* Highlights on discoveries and selected stones. */
+.nav-mode-item:hover,
+.nav-mode-item[data-active="true"],
+.home-wall-another:hover:not(:disabled),
+.on-stone .note-choice:hover,
+.stone-block .note-choice:hover,
+.on-stone .note-choice:has(input:checked),
+.stone-block .note-choice:has(input:checked) {
+  background-image: var(--stone-face-image);
+  text-shadow: var(--text-glow);
+}
+
+.site-header .nav-mode-button,
+.home-wall-another,
+.on-stone .btn,
+.stone-block .btn,
+.dialog-sheet .btn,
+.on-stone .note-choice,
+.stone-block .note-choice {
+  transition: text-shadow 200ms var(--ease-monument), transform 120ms ease;
+}
+
+.stone-aura {
+  display: none;
+}
+
+/* ===================================================================
+   MORTAR WITH DEPTH: not a flat colour. The stone's grain, darkened,
+   under a soft fall of light and a faint glassy sheen.
+   =================================================================== */
+
+:root {
+  --mortar:
+    linear-gradient(160deg, rgb(255 255 255 / 0.09) 0%, rgb(255 255 255 / 0) 35%, rgb(0 0 0 / 0) 65%, rgb(0 0 0 / 0.28) 100%),
+    linear-gradient(rgb(from var(--wall-joint) r g b / 0.8), rgb(from var(--wall-joint) r g b / 0.8)),
+    var(--stone-face-image-2);
+}
+
+.site-header,
+.stone-course,
+.stone-page-grid,
+.nav-mode-menu,
+#content,
+.stone-frame,
+.home-wall-zoom,
+.home-wall-fold,
+.feedback-course {
+  background: var(--mortar);
+  background-size: 100% 100%, 100% 100%, 700px;
+}
+
+.stone-page-grid .stone-course,
+.stone-page-content .feedback-course > .stone-course {
+  background: none;
+}
+
+/* ===================================================================
+   The close-up inscription uses its own light and shadow.
+   =================================================================== */
+
+:root,
+[data-theme="daylight"] {
+  --carve-shadow: rgb(74 38 0 / 0.78);
+  --carve-floor: rgb(255 248 220 / 0.35);
+  --carve-rim: rgb(40 20 0 / 0.7);
+  --carve-lip: rgb(255 236 190 / 0.55);
+  --carve-halo: rgb(255 196 60 / 0.55);
+}
+
+[data-theme="moonlight"] {
+  --carve-shadow: rgb(8 14 34 / 0.8);
+  --carve-floor: rgb(255 255 255 / 0.3);
+  --carve-rim: rgb(0 0 0 / 0.85);
+  --carve-lip: rgb(200 215 255 / 0.4);
+  --carve-halo: rgb(150 180 255 / 0.5);
+}
+
+.stone-modal .stone-modal-stone.is-famous .stone-modal-text {
+  background:
+    linear-gradient(180deg, var(--carve-shadow) 0%, transparent 42%, transparent 80%, var(--carve-floor) 100%) 0 0 / 100% 1lh repeat-y,
+    var(--famous-fill) 0 0 / 100% 1lh repeat-y;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter:
+    drop-shadow(0 -2px 0 var(--carve-rim))
+    drop-shadow(0 2px 0 var(--carve-lip))
+    drop-shadow(0 0 10px var(--carve-halo));
+}
+
+
+/* ===================================================================
+   MORTAR THAT CONTRASTS: deep and dark, never the stones' own colour.
+   And no straight 1px highlight lines inside curved stones: the bevel
+   is only soft, blurred shading that follows the cut edge.
+   =================================================================== */
+
+:root,
+[data-theme="daylight"] {
+  --mortar-base: #24180b;
+}
+
+[data-theme="moonlight"] {
+  --mortar-base: #000000;
+}
+
+:root {
+  --mortar:
+    linear-gradient(160deg, rgb(255 255 255 / 0.07) 0%, rgb(255 255 255 / 0) 35%, rgb(0 0 0 / 0) 65%, rgb(0 0 0 / 0.3) 100%),
+    linear-gradient(rgb(from var(--mortar-base) r g b / 0.88), rgb(from var(--mortar-base) r g b / 0.88)),
+    var(--stone-face-image-2);
+}
+
+.site-header .site-header-inner,
+.site-header .site-nav,
+.stone-course,
+.stone-page-grid,
+.stone-margin,
+.nav-mode-menu {
+  gap: 3px;
+}
+
+.stone-course {
+  padding: 3px;
+}
+
+.site-header {
+  padding: 3px;
+}
+
+.site-header .wordmark,
+.site-header .nav-link,
+.site-header .nav-stone,
+.site-header .site-header-theme,
+.site-header .nav-mode-button,
+.site-header .nav-spacer,
+.nav-mode-item,
+.home-wall-another,
+.home-wall-notice,
+.home-wall-fold,
+.home-wall-zoom button,
+.on-stone .btn,
+.stone-block .btn,
+.dialog-sheet .btn,
+.on-stone .note-choice,
+.stone-block .note-choice,
+.history-chip,
+.stone-block,
+.stone-margin-block,
+.stone-tablet,
+.stone-modal-stone,
+.dialog-sheet,
+.site-footer {
+  border: 0;
+  outline: 0;
+  box-shadow:
+    inset 0 6px 10px -8px rgb(from var(--wall-edge-light) r g b / 0.7),
+    inset 0 -8px 12px -8px rgb(from var(--wall-edge-dark) r g b / 0.85),
+    inset 0 0 22px -10px rgb(from var(--wall-edge-dark) r g b / 0.5);
+}
+
+/* the current page's nav stone: lit letters, no frame */
+.site-header .nav-link[data-active="true"] {
+  background-image: var(--stone-face-image);
+  color: var(--engrave-gild);
+  text-shadow: var(--text-glow);
+}
+
+.site-header .nav-link[data-active="true"]::after,
+.site-header .nav-link::after {
+  display: none;
+}
+
+/* pressed choices stay sunk into the stone */
+.on-stone .note-choice:has(input:checked),
+.stone-block .note-choice:has(input:checked) {
+  box-shadow:
+    inset 0 8px 12px -6px rgb(from var(--wall-edge-dark) r g b / 0.95),
+    inset 0 0 18px -8px rgb(from var(--wall-edge-dark) r g b / 0.6);
+}
+
+[data-theme="moonlight"] {
+  --carve-shadow: rgb(20 32 70 / 0.42);
+  --carve-rim: rgb(0 0 0 / 0.7);
+  --carve-halo: rgb(150 180 255 / 0.65);
+}
+
+/* thinner joints: 1px of mortar plus the gentle curves of the cut edges */
+.site-header .site-header-inner,
+.site-header .site-nav,
+.site-nav-centre,
+.nav-modes,
+.stone-course,
+.stone-page-grid,
+.stone-margin,
+.nav-mode-menu {
+  gap: 1px;
+}
+
+.stone-course,
+.site-header {
+  padding: 1px;
+}
+
+/* a taller navbar course */
+.site-header .wordmark,
+.site-header .nav-link,
+.site-header .nav-stone,
+.site-header .site-header-theme,
+.site-header .nav-mode-button,
+.site-header .nav-spacer {
+  min-height: 4rem;
+}
+
+.site-header .wordmark {
+  font-size: 1.2rem;
+}
+
+.site-header .nav-link {
+  font-size: 0.8rem;
+}
+
+@media (max-width: 639px) {
+  .site-header .wordmark,
+  .site-header .nav-link,
+  .site-header .nav-stone,
+  .site-header .site-header-theme,
+  .site-header .nav-mode-button {
+    min-height: 3.1rem;
+  }
+}
+
+/* ===================================================================
+   DEEPER CUT for every sentence on the wall, and a true inner shadow
+   for the famous ones (dark at the top of each line of letters, tiled
+   by the exact line height so it stays crisp at any zoom).
+   =================================================================== */
+
+:root,
+[data-theme="daylight"] {
+  --engrave-cut: rgb(30 16 2 / 0.9);
+  --engrave-shade: rgb(30 16 2 / 0.55);
+  --engrave-lip: rgb(255 246 222 / 0.95);
+  --famous-inner: rgb(80 36 0 / 0.72);
+}
+
+[data-theme="moonlight"] {
+  --engrave-cut: rgb(0 0 0 / 1);
+  --engrave-shade: rgb(0 0 0 / 0.85);
+  --engrave-lip: rgb(255 255 255 / 0.2);
+  --famous-inner: rgb(10 18 45 / 0.7);
+}
+
+.engraved-wall-svg .engraved-text {
+  text-shadow:
+    0 -1.5px 0 var(--engrave-cut),
+    0 -2px 3px var(--engrave-shade),
+    0 1.2px 0 var(--engrave-lip);
+}
+
+.engraved-wall-svg .engraved-cell.is-famous .engraved-text {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--famous-solid);
+  filter: none;
+  text-shadow:
+    0 -2px 0 var(--famous-cut),
+    0 -3px 4px var(--famous-cut-soft),
+    0 1.5px 0 var(--carve-lip),
+    0 0 10px var(--carve-halo),
+    0 0 22px var(--carve-halo);
+}
+
+/* the modal's sentence: the same cut, scaled up */
+.stone-modal .stone-modal-text {
+  text-shadow:
+    0 -2px 0 var(--engrave-cut),
+    0 -3px 5px var(--engrave-shade),
+    0 2px 0 var(--engrave-lip);
+}
+
+:root,
+[data-theme="daylight"] {
+  --famous-solid: #ffd968;
+  --famous-cut: rgb(48 22 0 / 0.95);
+  --famous-cut-soft: rgb(48 22 0 / 0.6);
+}
+
+[data-theme="moonlight"] {
+  --famous-solid: #eef3ff;
+  --famous-cut: rgb(0 0 0 / 1);
+  --famous-cut-soft: rgb(0 0 0 / 0.75);
+}
+
+/* ——— the home page is the wall: the page itself never scrolls ——— */
+html:has(.home-wall),
+body:has(.home-wall) {
+  overflow: hidden;
+  overscroll-behavior: none;
+  height: 100%;
+}
+
+.home-wall {
+  height: calc(100dvh - var(--nav-height, 4.25rem));
+  overscroll-behavior: contain;
+}
+
+/* the map's view window can be grabbed and dragged */
+.home-wall-map-svg {
+  touch-action: none;
+  cursor: pointer;
+}
+
+.home-wall-map-svg .map-view {
+  cursor: grab;
+}
+
+.home-wall-map-svg:active .map-view {
+  cursor: grabbing;
+}
+
+/* a found stone: a flash of light on its letters, then nothing (no border) */
+.engraved-block.is-found .engraved-edge {
+  stroke: none;
+  animation: none;
+}
+
+.engraved-block.is-found .engraved-text {
+  animation: found-flash 2.4s ease-out both;
+}
+
+@keyframes found-flash {
+  0%, 100% { text-shadow: none; }
+  15%, 45%, 75% { text-shadow: var(--text-glow), 0 0 34px var(--stone-glow), 0 0 60px var(--stone-glow); }
+  30%, 60% { text-shadow: var(--text-glow); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .engraved-block.is-found .engraved-text {
+    animation: none;
+    text-shadow: var(--text-glow);
+  }
+}
+
+/* a found stone: the whole block flashes with light a few times, then lets go */
+.engraved-block.is-found .engraved-text {
+  animation: none;
+}
+
+.engraved-block.is-found {
+  animation: stone-found-flash 2.4s ease-out both;
+}
+
+@keyframes stone-found-flash {
+  0%, 100% { filter: none; }
+  15%, 45%, 75% {
+    filter: brightness(1.35) drop-shadow(0 0 14px var(--stone-glow)) drop-shadow(0 0 34px var(--stone-glow));
+  }
+  30%, 60% {
+    filter: brightness(1.12) drop-shadow(0 0 8px var(--stone-glow));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .engraved-block.is-found {
+    animation: none;
+    filter: brightness(1.2);
+  }
+}
+
+.site-header .nav-engrave {
+  font-style: normal;
+  letter-spacing: 0.08em;
+}
+
+/* ===================================================================
+   DEEPER INNER SHADOW: the cut reads as a real groove. A crisp dark edge
+   above, a wide soft shadow falling into the letter, a lit lip below.
+   =================================================================== */
+
+.engraved-wall-svg .engraved-text {
+  text-shadow:
+    0 -2px 0 var(--engrave-cut),
+    0 -3px 4px var(--engrave-shade),
+    0 -5px 9px var(--engrave-shade),
+    0 1.5px 0 var(--engrave-lip),
+    0 2.5px 2px var(--engrave-lip);
+}
+
+.engraved-wall-svg .engraved-cell.is-famous .engraved-text {
+  text-shadow:
+    0 -2.5px 0 var(--famous-cut),
+    0 -4px 6px var(--famous-cut-soft),
+    0 -7px 12px var(--famous-cut-soft),
+    0 2px 0 var(--carve-lip),
+    0 0 12px var(--carve-halo),
+    0 0 26px var(--carve-halo);
+}
+
+.stone-block h1,
+.stone-block h2,
+.stone-block h3,
+.stone-block p,
+.stone-block li,
+.on-stone h1,
+.on-stone h2,
+.on-stone h3,
+.on-stone p,
+.stone-modal .stone-modal-text {
+  text-shadow:
+    0 -2px 0 var(--engrave-cut),
+    0 -3px 5px var(--engrave-shade),
+    0 -6px 10px var(--engrave-shade),
+    0 1.5px 0 var(--engrave-lip),
+    0 2.5px 2px var(--engrave-lip);
+}
+
+.stone-modal .stone-modal-stone.is-famous .stone-modal-text {
+  text-shadow: none;
+}
+
+.engraved-block:hover .engraved-text,
+.engraved-block:focus-visible .engraved-text,
+.engraved-block.is-lit .engraved-text {
+  text-shadow: var(--text-glow);
+}
+
+/* focused fields: no light, the hollow just goes a little deeper */
+.field:focus,
+.field:focus-visible,
+.on-stone .field:focus,
+.stone-block .field:focus,
+.dialog-sheet .field:focus,
+.on-stone textarea:focus,
+.on-stone input:focus,
+.home-wall-search-input:focus,
+.home-wall-search-input:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  border-color: transparent;
+  box-shadow:
+    inset 0 4px 9px rgb(from var(--wall-edge-dark) r g b / 1),
+    inset 0 1px 3px rgb(0 0 0 / 0.55),
+    inset 0 -1px 0 var(--wall-edge-light);
+}
+
+/* ===================================================================
+   ENGRAVED WITH A TRUE INNER SHADOW (see engrave-filters.tsx): the
+   shading sits inside the letters; no outer text-shadow for the cut.
+   =================================================================== */
+
+:root,
+[data-theme="daylight"] {
+  --inset-shadow: rgb(20 10 0 / 0.95);
+  --inset-light: rgb(255 240 210 / 0.75);
+}
+
+[data-theme="moonlight"] {
+  --inset-shadow: rgb(0 0 0 / 0.95);
+  --inset-light: rgb(255 255 255 / 0.35);
+}
+
+.engraved-wall-svg .engraved-text,
+.stone-block p,
+.stone-block li,
+.on-stone p {
+  text-shadow: none;
+  filter: url(#engrave-inset);
+}
+
+.stone-block h1,
+.stone-block h2,
+.stone-block h3,
+.on-stone h1,
+.on-stone h2,
+.on-stone h3,
+.stone-modal .stone-modal-text {
+  text-shadow: none;
+  filter: url(#engrave-inset-lg);
+}
+
+/* the famous: gold letters, cut the same way, with their light around them */
+.engraved-wall-svg .engraved-cell.is-famous .engraved-text {
+  text-shadow: none;
+  filter: url(#engrave-inset-lg) drop-shadow(0 0 7px var(--carve-halo));
+}
+
+.stone-modal .stone-modal-stone.is-famous .stone-modal-text {
+  text-shadow: none;
+  filter: url(#engrave-inset-lg) drop-shadow(0 0 10px var(--carve-halo));
+}
+
+/* reaching a stone still lights its words */
+.engraved-block:hover .engraved-text,
+.engraved-block:focus-visible .engraved-text,
+.engraved-block.is-lit .engraved-text {
+  text-shadow: var(--text-glow);
+}
+
+/* a found stone: its outline lights and glows a few times, then fades */
+.engraved-block.is-found {
+  animation: none;
+  filter: none;
+}
+
+.engraved-block.is-found .engraved-edge {
+  stroke: var(--stone-glow);
+  stroke-width: 0;
+  opacity: 1;
+  animation: edge-found-flash 2.4s ease-out both;
+}
+
+@keyframes edge-found-flash {
+  0%, 100% { stroke-width: 0; filter: none; }
+  15%, 45%, 75% { stroke-width: 7px; filter: drop-shadow(0 0 10px var(--stone-glow)) drop-shadow(0 0 22px var(--stone-glow)); }
+  30%, 60% { stroke-width: 3px; filter: drop-shadow(0 0 5px var(--stone-glow)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .engraved-block.is-found .engraved-edge {
+    animation: none;
+    stroke-width: 4px;
+  }
+}
+
+/* daylight engraving: letters a deep stone brown, so the dark inner shadow
+   at the top of each groove can show; a softer lit lower edge */
+:root:not([data-theme="moonlight"]),
+[data-theme="daylight"] {
+  --engrave-ink: #3b2410;
+  --inset-shadow: rgb(8 3 0 / 1);
+  --inset-light: rgb(255 238 205 / 0.32);
+}
+
+/* inner shadow in proportion to the letters (engrave-filters.tsx) */
+:root,
+[data-theme="daylight"] {
+  --inset-shadow: rgb(8 3 0 / 0.78);
+  --inset-light: rgb(255 238 205 / 0.26);
+}
+
+[data-theme="moonlight"] {
+  --inset-shadow: rgb(0 0 0 / 0.8);
+  --inset-light: rgb(255 255 255 / 0.28);
+}
+
+.engraved-wall-svg .engraved-text,
+.engraved-wall-svg [data-cut="2"] .engraved-text { filter: url(#engrave-inset-2); }
+.engraved-wall-svg [data-cut="1"] .engraved-text { filter: url(#engrave-inset-1); }
+.engraved-wall-svg [data-cut="3"] .engraved-text { filter: url(#engrave-inset-3); }
+.engraved-wall-svg [data-cut="4"] .engraved-text { filter: url(#engrave-inset-4); }
+.engraved-wall-svg [data-cut="5"] .engraved-text { filter: url(#engrave-inset-5); }
+.engraved-wall-svg [data-cut="6"] .engraved-text { filter: url(#engrave-inset-6); }
+.engraved-wall-svg [data-cut="7"] .engraved-text { filter: url(#engrave-inset-7); }
+
+.engraved-wall-svg .engraved-cell.is-famous[data-cut="3"] .engraved-text { filter: url(#engrave-inset-3) drop-shadow(0 0 0.3em var(--carve-halo)); }
+.engraved-wall-svg .engraved-cell.is-famous[data-cut="4"] .engraved-text { filter: url(#engrave-inset-4) drop-shadow(0 0 0.3em var(--carve-halo)); }
+.engraved-wall-svg .engraved-cell.is-famous[data-cut="5"] .engraved-text { filter: url(#engrave-inset-5) drop-shadow(0 0 0.3em var(--carve-halo)); }
+.engraved-wall-svg .engraved-cell.is-famous[data-cut="6"] .engraved-text { filter: url(#engrave-inset-6) drop-shadow(0 0 0.3em var(--carve-halo)); }
+.engraved-wall-svg .engraved-cell.is-famous[data-cut="7"] .engraved-text { filter: url(#engrave-inset-7) drop-shadow(0 0 0.3em var(--carve-halo)); }
+
+/* HTML stones: paragraphs, small headings, large headings, the modal */
+.stone-block p,
+.stone-block li,
+.on-stone p { filter: url(#engrave-inset-2); }
+.stone-block h2,
+.stone-block h3,
+.on-stone h2,
+.on-stone h3 { filter: url(#engrave-inset-3); }
+.stone-block h1,
+.on-stone h1 { filter: url(#engrave-inset-5); }
+.stone-modal .stone-modal-text { filter: url(#engrave-inset-5); }
+.stone-modal .stone-modal-stone.is-famous .stone-modal-text { filter: url(#engrave-inset-5) drop-shadow(0 0 0.25em var(--carve-halo)); }
+
+[data-theme="daylight"] .stone-modal .stone-modal-stone.is-famous .stone-modal-text {
+  background: none;
+  color: #f4cf80;
+  text-shadow: none;
+  filter: url(#stone-inscription-sunlight);
+}
+
+@media (forced-colors: active) {
+  .stone-modal-inscription-light {
+    visibility: hidden;
+  }
+
+  [data-theme="daylight"] .stone-modal .stone-modal-stone.is-famous .stone-modal-text {
+    color: CanvasText;
+    filter: none;
+  }
+}
+
+/* the found-stone edge flash: in proportion too */
+@keyframes edge-found-flash {
+  0%, 100% { stroke-width: 0; filter: none; }
+  15%, 45%, 75% { stroke-width: 0.5em; filter: drop-shadow(0 0 0.6em var(--stone-glow)) drop-shadow(0 0 1.4em var(--stone-glow)); }
+  30%, 60% { stroke-width: 0.2em; filter: drop-shadow(0 0 0.3em var(--stone-glow)); }
+}
+
+/* a lighter cut */
+:root,
+[data-theme="daylight"] {
+  --inset-shadow: rgb(8 3 0 / 0.5);
+  --inset-light: rgb(255 238 205 / 0.18);
+}
+
+[data-theme="moonlight"] {
+  --inset-shadow: rgb(0 0 0 / 0.55);
+  --inset-light: rgb(255 255 255 / 0.18);
+}
+
+/* small text is never shaded: clean, readable letters. Only big words get a groove. */
+.engraved-wall-svg [data-cut="1"] .engraved-text,
+.engraved-wall-svg [data-cut="2"] .engraved-text,
+.engraved-wall-svg [data-cut="3"] .engraved-text,
+.engraved-wall-svg .engraved-text,
+.stone-block p,
+.stone-block li,
+.on-stone p,
+.stone-block h3,
+.on-stone h3 {
+  filter: none;
+}
+
+.engraved-wall-svg [data-cut="4"] .engraved-text { filter: url(#engrave-inset-4); }
+.engraved-wall-svg [data-cut="5"] .engraved-text { filter: url(#engrave-inset-5); }
+.engraved-wall-svg [data-cut="6"] .engraved-text { filter: url(#engrave-inset-6); }
+.engraved-wall-svg [data-cut="7"] .engraved-text { filter: url(#engrave-inset-7); }
+.engraved-wall-svg .engraved-cell.is-famous[data-cut="3"] .engraved-text { filter: drop-shadow(0 0 0.3em var(--carve-halo)); }
+.engraved-wall-svg .engraved-cell.is-famous[data-cut="4"] .engraved-text { filter: url(#engrave-inset-4) drop-shadow(0 0 0.3em var(--carve-halo)); }
+.engraved-wall-svg .engraved-cell.is-famous[data-cut="5"] .engraved-text { filter: url(#engrave-inset-5) drop-shadow(0 0 0.3em var(--carve-halo)); }
+.engraved-wall-svg .engraved-cell.is-famous[data-cut="6"] .engraved-text { filter: url(#engrave-inset-6) drop-shadow(0 0 0.3em var(--carve-halo)); }
+.engraved-wall-svg .engraved-cell.is-famous[data-cut="7"] .engraved-text { filter: url(#engrave-inset-7) drop-shadow(0 0 0.3em var(--carve-halo)); }
+
+.stone-block h2,
+.on-stone h2 { filter: url(#engrave-inset-4); }
+
+/* ===================================================================
+   STONE BUTTON STATES — one language for every stone you can press
+   (nav stones, mode menu, zoom/map/search, votes, page buttons, choices).
+   Hover: grazing light catches the upper edge.
+   Pressed: it sinks into the wall, shadow inside, no lift.
+   Disabled: worn flat, faded and greyed, nothing happens.
+   Focus (keyboard): a distinct inner outline.
+   =================================================================== */
+
+:is(
+  .site-header .wordmark,
+  .site-header .nav-link,
+  .site-header .nav-engrave,
+  .site-header .nav-mode-button,
+  .nav-mode-item,
+  .home-wall-another,
+  .home-wall-fold,
+  .home-wall-fold-open,
+  .home-wall-zoom button,
+  .home-wall-result-actions button,
+  .stone-button,
+  .on-stone .btn,
+  .stone-block .btn,
+  .dialog-sheet .btn,
+  .on-stone .note-choice,
+  .stone-block .note-choice,
+  .history-chip
+) {
+  --btn-rest:
+    inset 0 6px 10px -8px rgb(from var(--wall-edge-light) r g b / 0.7),
+    inset 0 -8px 12px -8px rgb(from var(--wall-edge-dark) r g b / 0.85),
+    0 2px 3px -1px rgb(0 0 0 / 0.35);
+  box-shadow: var(--btn-rest);
+  cursor: pointer;
+  transition:
+    transform 140ms var(--ease-monument),
+    box-shadow 160ms var(--ease-monument),
+    filter 160ms var(--ease-monument),
+    text-shadow 180ms var(--ease-monument),
+    opacity 160ms ease;
+}
+
+/* Hover slips a little more light onto the upper lip of the stone. */
+@media (hover: hover) {
+  :is(
+    .site-header .nav-link,
+    .site-header .nav-engrave,
+    .site-header .nav-mode-button,
+    .nav-mode-item,
+    .home-wall-another,
+    .home-wall-fold,
+    .home-wall-fold-open,
+    .home-wall-zoom button,
+    .home-wall-result-actions button,
+    .stone-button,
+    .on-stone .btn,
+    .stone-block .btn,
+    .dialog-sheet .btn,
+    .on-stone .note-choice,
+    .stone-block .note-choice,
+    .history-chip
+  ):hover:not(:disabled, [aria-disabled="true"]) {
+    text-shadow: 0 1px 0 var(--button-letter-lip);
+    box-shadow:
+      inset 1px 2px 3px var(--button-edge-light),
+      inset -2px -5px 9px -5px var(--button-edge-shadow),
+      0 3px 4px -2px rgb(0 0 0 / 0.6);
+  }
+}
+
+/* pressed: sink into the wall */
+:is(
+  .site-header .wordmark,
+  .site-header .nav-link,
+  .site-header .nav-engrave,
+  .site-header .nav-mode-button,
+  .nav-mode-item,
+  .home-wall-another,
+  .home-wall-fold,
+  .home-wall-fold-open,
+  .home-wall-zoom button,
+  .home-wall-result-actions button,
+  .stone-button,
+  .on-stone .btn,
+  .stone-block .btn,
+  .dialog-sheet .btn,
+  .on-stone .note-choice,
+  .stone-block .note-choice,
+  .history-chip
+):active:not(:disabled, [aria-disabled="true"]),
+.site-header .nav-mode-button[aria-expanded="true"] {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 8px 14px -6px rgb(from var(--wall-edge-dark) r g b / 0.95),
+    inset 0 0 18px -8px rgb(from var(--wall-edge-dark) r g b / 0.6),
+    0 0 0 0 transparent;
+  transition-duration: 60ms;
+}
+
+/* disabled: worn flat and faded */
+:is(
+  .site-header .nav-engrave,
+  .nav-mode-item,
+  .home-wall-another,
+  .home-wall-zoom button,
+  .home-wall-result-actions button,
+  .stone-button,
+  .on-stone .btn,
+  .stone-block .btn,
+  .dialog-sheet .btn
+):is(:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+  transform: none;
+  opacity: 0.45;
+  filter: grayscale(0.7) brightness(0.92);
+  text-shadow: none;
+  box-shadow:
+    inset 0 2px 6px -3px rgb(from var(--wall-edge-dark) r g b / 0.6);
+}
+
+/* Draw keyboard focus inside the mask. */
+:is(
+  .site-header .nav-link,
+  .site-header .nav-engrave,
+  .site-header .nav-mode-button,
+  .nav-mode-item,
+  .home-wall-another,
+  .home-wall-fold,
+  .home-wall-fold-open,
+  .home-wall-zoom button,
+  .home-wall-result-actions button,
+  .stone-button,
+  .on-stone .btn,
+  .stone-block .btn,
+  .dialog-sheet .btn,
+  .history-chip
+):focus-visible {
+  outline: none;
+  box-shadow:
+    inset 0 0 0 2px var(--button-focus),
+    inset 0 0 0 4px var(--button-edge-light),
+    var(--btn-rest);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.site-header .nav-link, .site-header .nav-mode-button, .nav-mode-item, .home-wall-another, .home-wall-zoom button, .stone-button, .on-stone .btn, .stone-block .btn, .dialog-sheet .btn):is(:hover, :active) {
+    transform: none;
+  }
+}
+
+@media (min-width: 900px) {
+  .stone-course > .span-1 { grid-column: span 1; }
+  .stone-course > .span-5 { grid-column: span 5; }
+}
+
+/* plain stones (no words) in a course */
+.stone-block.is-plain {
+  min-height: 6rem;
+  padding: 0;
+}
+
+/* the home page: an exact viewport column, never taller than the screen */
+html:has(.home-wall),
+body:has(.home-wall) {
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body:has(.home-wall) {
+  display: flex;
+  flex-direction: column;
+}
+
+body:has(.home-wall) #content,
+body:has(.home-wall) #content > main {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.home-wall {
+  height: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  touch-action: none;
+}
+
+/* "Send the note": the form's primary stone, lit amber with gold capitals */
+.on-stone .btn.note-send,
+.stone-block .btn.note-send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  min-height: 3.5rem;
+  min-width: 15rem;
+  padding: 0 2.2rem;
+  background-color: var(--wall-stone-a);
+  background-image:
+    linear-gradient(var(--sunburn), var(--sunburn)),
+    var(--stone-face-image-1);
+  background-size: 100% 100%, 640px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--famous-solid);
+  text-shadow:
+    0 -1px 0 var(--famous-cut),
+    0 0 10px var(--carve-halo);
+}
+
+.note-send-seal {
+  font-size: 0.9em;
+  letter-spacing: 0;
+  transition: transform 300ms var(--ease-monument);
+}
+
+.on-stone .btn.note-send:hover:not(:disabled) .note-send-seal,
+.stone-block .btn.note-send:hover:not(:disabled) .note-send-seal {
+  transform: rotate(45deg) scale(1.15);
+}
+
+.on-stone .btn.note-send:hover:not(:disabled),
+.stone-block .btn.note-send:hover:not(:disabled) {
+  background-image:
+    linear-gradient(var(--sunburn), var(--sunburn)),
+    var(--stone-face-image-1);
+  text-shadow:
+    0 -1px 0 var(--famous-cut),
+    0 0 12px var(--carve-halo),
+    0 0 24px var(--carve-halo);
+}
+
+.on-stone .btn.note-send:disabled,
+.stone-block .btn.note-send:disabled {
+  color: var(--famous-ink);
+}
+
+/* the minimap flashes with the found stone */
+.map-stone.is-found {
+  fill: var(--stone-glow);
+  animation: map-found 2.4s ease-out both;
+}
+
+.map-pin.is-flashing circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: map-pin-pulse 0.8s ease-out 3;
+}
+
+@keyframes map-found {
+  0%, 30%, 60%, 100% { opacity: 0.55; }
+  15%, 45%, 75% { opacity: 1; filter: drop-shadow(0 0 3px var(--stone-glow)); }
+}
+
+@keyframes map-pin-pulse {
+  0% { transform: scale(1); filter: drop-shadow(0 0 0 var(--stone-glow)); }
+  50% { transform: scale(2.4); filter: drop-shadow(0 0 6px var(--stone-glow)); }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-stone.is-found, .map-pin.is-flashing circle { animation: none; }
+}
+
+/* ===================================================================
+   PHOTOGRAPHIC STONE (wiki/wall-design.md): four faces per theme from
+   CC0 rock scans (scripts/build-stone-faces.py). -1 is the calmest and
+   is used for reading slabs, dialogs and forms.
+   =================================================================== */
+
+:root,
+[data-theme="daylight"] {
+  --stone-face-image-0: url("/stone-face-sun.webp");
+  --stone-face-image-1: url("/stone-face-sun-1.webp");
+  --stone-face-image-2: url("/stone-face-sun-2.webp");
+  --stone-face-image-3: url("/stone-face-sun-3.webp");
+}
+
+[data-theme="moonlight"] {
+  --stone-face-image-0: url("/stone-face-moon.webp");
+  --stone-face-image-1: url("/stone-face-moon-1.webp");
+  --stone-face-image-2: url("/stone-face-moon-2.webp");
+  --stone-face-image-3: url("/stone-face-moon-3.webp");
+}
+
+/* reading surfaces are smoother slabs */
+.stone-tablet,
+.dialog-sheet,
+.stone-block.is-feature,
+.feedback-course .stone-block.on-stone {
+  --stone-face-image: var(--stone-face-image-1);
+}
+
+/* Finish and light for the honed lead slab and the footer course. */
+:root {
+  --feature-bed: #50392a;
+  --feature-wash: rgb(56 37 26 / 0.72);
+  --feature-rake: rgb(254 208 145 / 0.20);
+  --feature-letter: #f0d7a8;
+  --feature-copy: #f9ecdc;
+  --feature-diffuse: #ffecd2;
+  --feature-reflection: #fff3da;
+  --footer-bed: #453b31;
+  --footer-wash: rgb(49 39 31 / 0.82);
+  --footer-ink: #fff3df;
+  --button-bed: #c3ae93;
+  --button-wash: rgb(216 194 160 / 0.55);
+  --button-ink: #2d2119;
+  --button-primary-wash: rgb(208 175 130 / 0.64);
+  --button-primary-ink: #452715;
+  --button-edge-light: rgb(255 246 218 / 0.8);
+  --button-edge-shadow: rgb(58 37 22 / 0.58);
+  --button-letter-lip: rgb(255 246 225 / 0.72);
+  --button-focus: #713e25;
+  --reading-bed: #d7c4a9;
+  --reading-wash: rgb(228 213 189 / 0.83);
+  --reading-inset-bed: #cbb99f;
+  --reading-inset-wash: rgb(207 187 155 / 0.84);
+  --reading-field: #efe2ce;
+  --reading-seam: rgb(69 47 28 / 0.27);
+}
+
+[data-theme="moonlight"] {
+  --feature-bed: #24292c;
+  --feature-wash: rgb(24 30 35 / 0.50);
+  --feature-rake: rgb(173 201 231 / 0.13);
+  --feature-letter: #e4e9e9;
+  --feature-copy: #eef0ec;
+  --feature-diffuse: #e1edfa;
+  --feature-reflection: #e9f4ff;
+  --footer-bed: #242a30;
+  --footer-wash: rgb(28 36 42 / 0.74);
+  --footer-ink: #edf2f2;
+  --button-bed: #282f34;
+  --button-wash: rgb(36 45 52 / 0.52);
+  --button-ink: #f1e9db;
+  --button-primary-wash: rgb(62 52 43 / 0.52);
+  --button-primary-ink: #ffe8c7;
+  --button-edge-light: rgb(214 234 255 / 0.43);
+  --button-edge-shadow: rgb(0 0 0 / 0.8);
+  --button-letter-lip: rgb(0 0 0 / 0.75);
+  --button-focus: #b7cde3;
+  --reading-bed: #262e32;
+  --reading-wash: rgb(40 48 52 / 0.82);
+  --reading-inset-bed: #30373b;
+  --reading-inset-wash: rgb(49 58 61 / 0.81);
+  --reading-field: #20282d;
+  --reading-seam: rgb(5 8 10 / 0.62);
+}
+
+.nav-wall-edition {
+  margin-inline-start: 0.3em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+:root {
+  --nav-height: calc(4rem + 2px);
+}
+
+.site-header .site-header-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(13rem, 24vw, 26rem) minmax(0, 1fr);
+  grid-template-rows: auto;
+  grid-template-areas: "actions title destinations";
+  gap: 1px;
+  align-items: stretch;
+}
+
+.site-nav-actions { grid-area: actions; }
+.site-nav-centre { grid-area: title; }
+.site-nav-destinations { grid-area: destinations; }
+
+.site-header :is(.site-nav-actions, .site-nav-destinations, .site-nav, .site-nav-centre, .nav-modes) {
+  display: flex;
+  align-items: stretch;
+  gap: 1px;
+  min-width: 0;
+}
+
+/* Shallow edges keep the mortar between these smaller stones narrow. */
+.site-header .site-header-inner :is(.wordmark, .nav-link, .nav-stone, .site-header-theme, .nav-mode-button, .nav-spacer, .nav-mode-item) {
+  -webkit-mask: none;
+  mask: none;
+  border-radius: 1.5px;
+}
+
+.site-header .wordmark {
+  flex: 1 1 auto;
+  order: 0;
+  justify-content: center;
+  padding-inline: clamp(0.5rem, 1.45vw, 1.5rem);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.site-header .nav-engrave {
+  order: 0;
+  padding-inline: clamp(0.6rem, 1.3vw, 1.2rem);
+}
+
+.site-header .nav-modes {
+  flex: 0 0 7.5rem;
+  order: 0;
+}
+
+.site-header .nav-mode-button {
+  width: 100%;
+  padding-inline: 0.55rem;
+}
+
+.site-header .nav-clock {
+  flex: 1 1 0;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3rem 0.5rem;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.site-header .nav-title {
+  white-space: normal;
+}
+
+.site-header .site-nav {
+  flex: 1 1 auto;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.site-header .site-nav .nav-link {
+  flex: 1 1 0;
+  padding-inline: 0.45rem;
+  text-align: center;
+}
+
+.site-header .site-header-theme {
+  flex: none;
+}
+
+.site-header .nav-mode-menu {
+  inset-inline: auto 0;
+  gap: 1px;
+  max-height: calc(100dvh - 5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 1099px) {
+  :root { --nav-height: calc(6.5rem + 3px); }
+
+  .site-header .site-header-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "actions destinations" "title title";
+  }
+
+  .site-header :is(.wordmark, .nav-stone, .nav-link, .nav-mode-button, .site-header-theme) {
+    min-height: 3.25rem;
+  }
+}
+
+@media (max-width: 819px) {
+  :root { --nav-height: calc(8.25rem + 4px); }
+
+  .site-header .site-header-inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "actions" "destinations" "title";
+  }
+
+  .site-header :is(.wordmark, .nav-stone, .nav-link, .nav-mode-button, .site-header-theme) {
+    min-height: 2.75rem;
+  }
+
+  .site-header .wordmark {
+    font-size: clamp(0.8rem, 3.75vw, 1rem);
+  }
+
+  .site-header .site-nav .nav-link {
+    padding-inline: 0.25rem;
+    letter-spacing: 0.06em;
+  }
+
+  .site-header .theme-switch-button { min-width: 3rem; }
+}
+
+.monument-wall {
+  margin: 0;
+}
+
+.monument-wall .home-wall-viewport {
+  overflow: clip;
+}
+
+.monument-wall .home-wall-plane[data-unmeasured] {
+  top: 50%;
+  left: 50%;
+}
+
+.monument-wall .engraved-foot {
+  display: grid;
+  gap: 0.2rem;
+  justify-content: stretch;
+  white-space: normal;
+}
+
+.monument-wall .engraved-foot :is(.engraved-meta, .engraved-author) {
+  font-size: 17px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+}
+
+.stone-modal-record {
+  align-self: center;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding-inline: 0.5rem;
+  color: var(--engrave-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.stone-block.history-event-heading {
+  min-height: auto;
+  padding-block: 0.75rem;
+}
+
+.history-event-heading h2 {
+  color: var(--paper);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3vw, 2rem);
+}
+
+.stone-block.is-feature {
+  background-color: var(--feature-bed);
+  background-image:
+    radial-gradient(ellipse at 9% -14%, var(--feature-rake), transparent 70%),
+    linear-gradient(var(--feature-wash), var(--feature-wash)),
+    var(--stone-face-image);
+  background-size: 100% 100%, 100% 100%, 1200px;
+  background-position: 0 0, 0 0, 130px 410px;
+  box-shadow:
+    inset 2px 3px 7px -4px var(--button-edge-light),
+    inset -4px -8px 18px -7px rgb(0 0 0 / 0.65);
+}
+
+.stone-block.is-feature :is(h1, h2) {
+  color: var(--feature-letter);
+  text-wrap: balance;
+  text-shadow: -0.5px -0.7px 0 rgb(0 0 0 / 0.72);
+  filter: url(#engrave-featured);
+}
+
+.stone-block.is-feature :is(p, a) {
+  color: var(--feature-copy);
+  filter: none;
+  text-shadow: 0 1px 1px rgb(0 0 0 / 0.64);
+}
+
+.stone-page-content .stone-course > .stone-block:not(.is-feature, .is-plain, .is-loading) {
+  background-color: var(--button-bed);
+  background-image: linear-gradient(var(--button-wash), var(--button-wash)), var(--stone-face-image);
+  background-size: 100% 100%, 1200px;
+}
+
+.stone-page-content .stone-course > .stone-block:not(.is-feature) :is(h2, p, li) {
+  color: var(--button-ink);
+  filter: none;
+  text-shadow: none;
+}
+
+.stone-tablet :is(h1, h2, h3, p) {
+  text-shadow: none;
+}
+
+.stone-tablet .field {
+  background: var(--reading-field);
+  color: var(--paper);
+}
+
+.stone-tablet .field::placeholder {
+  color: var(--ash);
+  opacity: 1;
+}
+
+.stone-tablet :is(.empty-monument, .edition-plaque, .rite-step, .message-card, .victor-race, .archive-exhibit) {
+  background-color: var(--reading-inset-bed);
+  background-image:
+    linear-gradient(var(--reading-inset-wash), var(--reading-inset-wash)),
+    var(--stone-face-image-1);
+  background-size: 100% 100%, 1200px;
+  background-position: 0 0, 290px 65px;
+  border: 1px solid var(--reading-seam);
+  border-radius: 3px;
+  box-shadow:
+    inset 0 2px 3px -3px var(--button-edge-light),
+    inset 0 -7px 12px -8px var(--button-edge-shadow),
+    0 2px 5px -4px rgb(0 0 0 / 0.56);
+}
+
+.stone-tablet .edition-plaque:focus-within,
+.stone-tablet .edition-plaque:hover,
+.stone-block.history-stone:hover,
+.stone-block.history-stone:focus-visible {
+  box-shadow:
+    inset 0 2px 4px var(--button-edge-light),
+    inset -2px -6px 12px -5px var(--button-edge-shadow);
+}
+
+.stone-tablet .edition-plaque a:focus-visible,
+.stone-block.history-stone:focus-visible {
+  outline: 2px solid var(--button-focus);
+  outline-offset: -3px;
+}
+
+.wall-reading .wall-chrome,
+.wall-reading .wall-dock {
+  border-color: var(--reading-seam);
+  background: var(--reading-bed);
+  background-image:
+    linear-gradient(var(--reading-wash), var(--reading-wash)),
+    var(--stone-face-image-1);
+  background-size: 100% 100%, 1200px;
+  background-position: 0 0, 290px 65px;
+  box-shadow: inset 0 -5px 8px -7px var(--button-edge-shadow);
+}
+
+.wall-reading .wall-tabs {
+  gap: 0.4rem;
+  border-bottom: 0;
+  padding: 2px;
+}
+
+.wall-reading .wall-tab {
+  justify-content: center;
+  min-width: 0;
+  border: 1px solid var(--reading-seam);
+  border-radius: 2px;
+  background: var(--reading-inset-bed);
+  color: var(--paper);
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: 0;
+  text-align: center;
+  text-transform: none;
+}
+
+.wall-reading .wall-tab[data-state="active"] {
+  background: var(--reading-field);
+  box-shadow: inset 0 2px 5px var(--reading-seam);
+}
+
+.wall-reading .wall-tab:focus-visible {
+  outline: 2px solid var(--button-focus);
+  outline-offset: -3px;
+}
+
+.history-filters .history-chip {
+  min-height: 44px;
+  border-radius: 3px;
+  border: 1px solid var(--reading-seam);
+  background: var(--reading-inset-bed);
+  font-family: var(--font-sans);
+}
+
+.history-filters .history-chip[data-active="true"] {
+  background: var(--reading-field);
+  text-shadow: none;
+  box-shadow:
+    inset 0 2px 6px var(--reading-seam),
+    inset 0 -2px 0 var(--button-focus);
+}
+
+@media (max-width: 639px) {
+  .wall-reading .wall-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: visible;
+  }
+
+  .wall-reading .wall-tab { padding-inline: 0.3rem; }
+}
+
+.engrave-action-label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--button-ink);
+  text-shadow: 0 1px 0 var(--button-letter-lip);
+}
+
+.engrave-course > .stone-button:disabled {
+  opacity: 0.78;
+  filter: none;
+}
+
+/* The labels, cut and photographic crop stay fixed as the light on the edge changes. */
+:is(.on-stone, .stone-block, .dialog-sheet) .btn:not(.note-send),
+:is(.on-stone, .stone-block, .dialog-sheet) .btn:not(.note-send):is(:hover, :focus-visible):not(:disabled, [aria-disabled="true"]) {
+  background-color: var(--button-bed);
+  background-image: linear-gradient(var(--button-wash), var(--button-wash)), var(--stone-face-image-2);
+  background-size: 100% 100%, 640px;
+  border-color: var(--wall-joint);
+  color: var(--button-ink);
+  text-shadow: 0 1px 0 var(--button-letter-lip);
+  transform: none;
+}
+
+:is(.on-stone, .stone-block, .dialog-sheet) .btn:is(.btn-primary, .btn-ember):not(.note-send) {
+  --button-wash: var(--button-primary-wash);
+  --button-ink: var(--button-primary-ink);
+}
+
+.site-footer {
+  background-color: var(--footer-bed);
+  background-image:
+    linear-gradient(var(--footer-wash), var(--footer-wash)),
+    var(--stone-face-image-1);
+  background-size: 100% 100%, 1200px;
+  background-position: 0 0, 130px 410px;
+  box-shadow:
+    inset 0 2px 3px -2px var(--button-edge-light),
+    inset 0 -5px 12px -6px rgb(0 0 0 / 0.66);
+  padding: clamp(0.8rem, 2vw, 1.5rem) 0;
+  color: var(--footer-ink);
+}
+
+.site-footer-inner {
+  display: grid;
+  gap: 0.75rem 1.5rem;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3vw, 2rem);
+}
+
+.site-footer-motto {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.site-footer-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 0.75rem;
+}
+
+.site-footer-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  border-top: 1px solid rgb(from var(--footer-ink) r g b / 0.24);
+  padding-block: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-underline-offset: 0.25em;
+}
+
+.site-footer-nav a:is(:hover, :focus-visible, [aria-current="page"]) {
+  text-decoration: underline;
+}
+
+.site-footer-nav a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+@media (min-width: 480px) {
+  .site-footer-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1100px) {
+  .site-footer-inner {
+    align-items: center;
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+
+  .site-footer-nav {
+    grid-template-columns: repeat(8, max-content);
+    justify-content: space-between;
+  }
+
+  .site-footer-nav a {
+    border-top: 0;
+    padding-inline: 0.25rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .stone-block.is-feature,
+  .engrave-course > .stone-block,
+  .site-footer {
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .stone-block.is-feature :is(h1, h2, p, a),
+  .engrave-course > .stone-block:not(.is-feature) :is(h2, p),
+  .engrave-action-label {
+    color: CanvasText;
+    filter: none;
+    text-shadow: none;
+  }
+
+  .engrave-course > .stone-button:focus-visible,
+  :is(.on-stone, .stone-block, .dialog-sheet) .btn:not(.note-send):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: -4px;
+  }
+}

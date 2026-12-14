@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 754" role="img" aria-labelledby="title description">
+  <title id="title">Stone shapes in Daylight and Moonlight</title>
+  <desc id="description">Eight stone outlines shown twice with the same photographic texture in warm and cool color grades.</desc>
+  <defs>
+    <symbol id="short-block" viewBox="0 0 104 86">
+      <path d="M12 5 41 3 62 6 91 4 100 13 99 30 102 48 97 71 87 81 62 79 46 83 21 80 7 72 3 53 5 36 4 18Z"/>
+    </symbol>
+    <symbol id="square-block" viewBox="0 0 120 118">
+      <path d="M13 8 38 4 63 6 98 3 109 10 116 25 113 43 118 68 114 97 105 109 80 111 57 115 30 112 16 114 5 103 3 75 6 56 3 32 7 19Z"/>
+    </symbol>
+    <symbol id="course-block" viewBox="0 0 163 99">
+      <path d="M11 8 29 5 54 7 90 4 118 6 148 3 157 12 159 32 156 47 161 66 155 85 143 94 118 92 87 95 52 93 23 96 10 92 4 76 6 55 2 28 5 17Z"/>
+    </symbol>
+    <symbol id="wide-block" viewBox="0 0 220 104">
+      <path d="M16 5 48 3 75 6 105 5 141 8 184 4 211 9 217 20 215 36 218 57 215 78 203 94 181 99 144 96 109 101 73 97 47 99 17 95 6 83 3 62 6 41 4 22Z"/>
+    </symbol>
+    <symbol id="lintel" viewBox="0 0 216 72">
+      <path d="M8 9 30 5 54 7 81 3 125 5 161 2 188 6 207 5 213 14 211 29 214 48 211 57 202 66 175 65 143 69 114 65 74 68 43 65 19 68 8 63 3 54 5 41 2 24Z"/>
+    </symbol>
+    <symbol id="tall-block" viewBox="0 0 123 161">
+      <path d="M14 8 34 4 58 6 92 3 107 7 118 20 116 42 119 65 116 95 120 121 116 144 104 154 78 157 52 154 28 158 12 152 6 141 3 116 8 91 5 70 3 38 6 20Z"/>
+    </symbol>
+    <symbol id="split-block" viewBox="0 0 163 119">
+      <path d="M15 5 49 3 74 7 100 5 125 8 142 6 156 17 159 32 150 41 158 52 160 71 155 91 145 100 137 113 110 112 83 116 58 111 35 115 16 109 12 96 4 88 6 68 3 44 12 30 8 17Z"/>
+    </symbol>
+    <symbol id="victor-tablet" viewBox="0 0 222 155">
+      <path d="M21 7 55 4 88 7 112 3 149 6 181 4 203 8 214 20 218 37 215 70 219 96 214 128 206 142 191 149 159 147 133 151 110 149 78 152 43 149 19 150 8 139 4 114 6 91 3 65 7 34 9 19Z"/>
+    </symbol>
+
+    <!-- Each pair uses the identical 1200 px crop and scale. -->
+    <pattern id="rough-daylight" patternUnits="userSpaceOnUse" width="1200" height="1200" patternTransform="translate(-94 -137)">
+      <rect width="1200" height="1200" fill="#aa9577"/>
+      <image href="../stone-face-sun.webp" width="1200" height="1200"/>
+    </pattern>
+    <pattern id="rough-moonlight" patternUnits="userSpaceOnUse" width="1200" height="1200" patternTransform="translate(-94 -137)">
+      <rect width="1200" height="1200" fill="#45464c"/>
+      <image href="../stone-face-moon.webp" width="1200" height="1200"/>
+    </pattern>
+    <pattern id="calm-daylight" patternUnits="userSpaceOnUse" width="1200" height="1200" patternTransform="translate(-364 -245)">
+      <rect width="1200" height="1200" fill="#aa9577"/>
+      <image href="../stone-face-sun-1.webp" width="1200" height="1200"/>
+    </pattern>
+    <pattern id="calm-moonlight" patternUnits="userSpaceOnUse" width="1200" height="1200" patternTransform="translate(-364 -245)">
+      <rect width="1200" height="1200" fill="#45464c"/>
+      <image href="../stone-face-moon-1.webp" width="1200" height="1200"/>
+    </pattern>
+    <pattern id="striated-daylight" patternUnits="userSpaceOnUse" width="1200" height="1200" patternTransform="translate(-625 -360)">
+      <rect width="1200" height="1200" fill="#aa9577"/>
+      <image href="../stone-face-sun-3.webp" width="1200" height="1200"/>
+    </pattern>
+    <pattern id="striated-moonlight" patternUnits="userSpaceOnUse" width="1200" height="1200" patternTransform="translate(-625 -360)">
+      <rect width="1200" height="1200" fill="#45464c"/>
+      <image href="../stone-face-moon-3.webp" width="1200" height="1200"/>
+    </pattern>
+    <filter id="contact-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="2" dy="4" stdDeviation="3" flood-opacity="0.28"/>
+    </filter>
+    <g id="rough-samples">
+      <use href="#short-block" x="0" y="34" width="104" height="86"/>
+      <use href="#wide-block" x="238" y="165" width="220" height="104"/>
+      <use href="#split-block" x="0" y="554" width="163" height="119"/>
+    </g>
+    <g id="calm-samples">
+      <use href="#square-block" x="238" y="2" width="120" height="118"/>
+      <use href="#course-block" x="0" y="170" width="163" height="99"/>
+      <use href="#victor-tablet" x="238" y="518" width="222" height="155"/>
+    </g>
+    <g id="striated-samples">
+      <use href="#lintel" x="0" y="398" width="216" height="72"/>
+      <use href="#tall-block" x="238" y="309" width="123" height="161"/>
+    </g>
+    <g id="shape-labels" font-family="system-ui, sans-serif" font-size="13">
+      <text x="2" y="137">Short block</text>
+      <text x="240" y="137">Square block</text>
+      <text x="2" y="286">Course block</text>
+      <text x="240" y="286">Wide block</text>
+      <text x="2" y="487">Lintel</text>
+      <text x="240" y="487">Tall block</text>
+      <text x="2" y="690">Split block</text>
+      <text x="240" y="690">Victor tablet</text>
+    </g>
+  </defs>
+  <rect width="500" height="754" fill="#f3eee5"/>
+  <rect x="500" width="500" height="754" fill="#16181d"/>
+  <g font-family="system-ui, sans-serif" font-size="17" font-weight="600">
+    <text x="22" y="29" fill="#352a20">Daylight</text>
+    <text x="522" y="29" fill="#e1e3e8">Moonlight</text>
+  </g>
+  <g filter="url(#contact-shadow)">
+    <use href="#rough-samples" x="20" y="45" fill="url(#rough-daylight)"/>
+    <use href="#calm-samples" x="20" y="45" fill="url(#calm-daylight)"/>
+    <use href="#striated-samples" x="20" y="45" fill="url(#striated-daylight)"/>
+    <use href="#rough-samples" x="520" y="45" fill="url(#rough-moonlight)"/>
+    <use href="#calm-samples" x="520" y="45" fill="url(#calm-moonlight)"/>
+    <use href="#striated-samples" x="520" y="45" fill="url(#striated-moonlight)"/>
+  </g>
+  <use href="#shape-labels" x="20" y="45" fill="#352a20"/>
+  <use href="#shape-labels" x="520" y="45" fill="#e1e3e8"/>
+</svg>
